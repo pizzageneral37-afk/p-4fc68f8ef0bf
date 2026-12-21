@@ -1,935 +1,770 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Cordless Show — Reseller Portal</title>
-  <link rel="icon" href="img/icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    .app-shell {
-      display: grid;
-      grid-template-columns: 248px 1fr;
-      min-height: calc(100vh - 46px);
-    }
-    .sidebar {
-      background: var(--mid);
-      border-right: 1px solid var(--line);
-      padding: 20px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .side-brand { padding: 4px 10px 16px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
-    .side-nav { display: flex; flex-direction: column; gap: 4px; }
-    .side-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--mut);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .side-btn:hover { color: var(--fg); background: rgba(255,255,255,0.04); }
-    .side-btn.active {
-      background: rgba(25, 230, 193, 0.12);
-      color: var(--teal);
-      border-color: rgba(25, 230, 193, 0.25);
-      font-weight: 600;
-    }
-    .side-foot {
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-      font-size: 12.5px;
-      color: var(--mut);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .main-area { display: flex; flex-direction: column; min-width: 0; }
-    .topbar {
-      background: rgba(13, 19, 29, 0.9);
-      border-bottom: 1px solid var(--line);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .topbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .bal-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--raise);
-      border: 1px solid rgba(25, 230, 193, 0.3);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
-    }
-    .bal-pill strong { color: var(--teal); font-family: var(--disp); font-size: 15px; }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .content { padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 1240px; width: 100%; }
-    .panel { display: none; flex-direction: column; gap: 20px; }
-    .panel.active { display: flex; }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .kpi-card { background: var(--mid); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-    .kpi-card .lbl { font-size: 12.5px; color: var(--mut); }
-    .kpi-card .val { font-family: var(--disp); font-size: 28px; font-weight: 700; margin-top: 4px; }
-    .kpi-card .sub { font-size: 12px; color: var(--mut); margin-top: 4px; }
-
-    .ref-bar {
-      background: var(--mid);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .ref-items { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .ref-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--ob);
-      border: 1px solid var(--line2);
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 12.5px;
-    }
-
-    .filters-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .status-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .pill-btn {
-      background: var(--mid);
-      border: 1px solid var(--line2);
-      color: var(--mut);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .pill-btn.active { background: var(--teal); color: var(--tink); border-color: var(--teal); }
-    .filter-inputs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .filter-inputs .input { width: auto; min-width: 180px; padding: 7px 11px; font-size: 13px; }
-
-    .row-actions { display: flex; gap: 6px; }
-    .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .tier-card {
-      background: var(--mid);
-      border: 1px solid var(--line2);
-      border-radius: 16px;
-      padding: 20px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .tier-card.selected { border-color: var(--teal); background: rgba(25, 230, 193, 0.06); }
-    .tier-card .days { font-family: var(--disp); font-size: 24px; font-weight: 700; margin: 8px 0 4px; }
-    .tier-card .price { font-size: 13.5px; color: var(--mut); }
-
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .subtabs { display: inline-flex; gap: 6px; background: var(--mid); padding: 4px; border-radius: 10px; border: 1px solid var(--line); }
-    .subtab { background: transparent; border: none; color: var(--mut); padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 600; }
-    .subtab.active { background: var(--raise2); color: var(--fg); }
-
-    .drawer-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--ob); padding: 4px; border-radius: 10px; border: 1px solid var(--line); }
-    .dtab { background: transparent; border: none; color: var(--mut); padding: 8px; border-radius: 7px; font-size: 13px; font-weight: 600; }
-    .dtab.active { background: var(--raise2); color: var(--fg); }
-    .quick-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .qday { background: var(--ob); border: 1px solid var(--line2); color: var(--fg); padding: 9px; border-radius: 9px; font-weight: 600; font-size: 13px; }
-    .qday:hover, .qday.active { border-color: var(--teal); color: var(--teal); }
-
-    .mobile-nav {
-      display: none;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 10px 16px;
-      background: var(--mid);
-      border-bottom: 1px solid var(--line);
-    }
-
-    @media (max-width: 1020px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-      .mobile-nav { display: flex; }
-      .kpi-grid, .tier-grid { grid-template-columns: repeat(2, 1fr); }
-      .two-col { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .content { padding: 16px; }
-      .topbar { padding: 12px 16px; }
-      .kpi-grid, .tier-grid { grid-template-columns: 1fr; }
-      .filter-inputs .input { width: 100%; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cordless Show — Reseller Portal</title>
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.ref-bar {
+  background: linear-gradient(120deg, rgba(25,230,193,0.09), rgba(13,19,29,0.96));
+  border: 1px solid var(--teal-bdr);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 22px;
+}
+.tier-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 18px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.tier-card:hover { border-color: var(--line2); }
+.tier-card.selected {
+  border-color: var(--teal);
+  background: linear-gradient(180deg, rgba(25,230,193,0.10), var(--card));
+}
+.sub-panel { display: none; }
+.sub-panel.active { display: block; }
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--line2);
+  color: var(--fg);
+}
+.chip:hover { border-color: var(--teal); color: var(--teal); }
+.split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+@media (max-width: 1080px) {
+  .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .tier-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-  <div class="preview-bar">
-    <div class="preview-bar-inner">
-      <div class="preview-tag"><span class="dot"></span>Cordless Show v10 Preview (Jayson-Aligned)</div>
-      <div class="preview-links">
-        <a href="index.html">1. Marketing (Resellers)</a>
-        <a href="auth.html#reseller">2. Reseller Apply</a>
-        <a href="auth.html#register">3. Client Register</a>
-        <a href="reseller.html" class="active">4. Reseller Portal</a>
-        <a href="client.html">5. Client Portal</a>
+<div class="preview-bar" role="region" aria-label="Prototype surface switcher">
+  <div class="preview-bar-inner">
+    <span class="preview-tag"><span class="dot"></span>Cordless Show · v11 Dark Cinematic Prototype</span>
+    <nav class="preview-links">
+      <a href="index.html" class="">1. Homepage</a>
+      <a href="auth.html#login" class="">2. Client Sign In</a>
+      <a href="auth.html#register" class="">3. Invite Register</a>
+      <a href="auth.html#reseller" class="">4. Become a Reseller</a>
+      <a href="reseller.html" class="active">5. Reseller Portal</a>
+      <a href="client.html" class="">6. Client Portal</a>
+    </nav>
+  </div>
+</div>
+
+<div class="mobile-tabs" role="tablist">
+  <button class="pill active" data-rpanel="clients">Clients</button>
+  <button class="pill" data-rpanel="buy">Buy Days &amp; History</button>
+  <button class="pill" data-rpanel="auto">Automations</button>
+  <button class="pill" data-rpanel="settings">Support Split</button>
+</div>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <a href="index.html"><img src="img/cordless-logo.svg" alt="Cordless Show"></a>
+      <span class="badge badge-teal" style="font-size:11px;padding:3px 8px;">Reseller</span>
+    </div>
+
+    <nav class="side-nav" aria-label="Reseller navigation">
+      <button class="side-btn active" type="button" data-rpanel="clients">
+        <span>Clients &amp; Dashboard</span>
+        <span class="side-count" id="navClientCount">6</span>
+      </button>
+      <button class="side-btn" type="button" data-rpanel="buy">
+        <span>Buy Days &amp; History</span>
+        <span class="side-count">Crypto</span>
+      </button>
+      <button class="side-btn" type="button" data-rpanel="auto">
+        <span>Automations</span>
+        <span class="side-count" id="navAutoCount">3 ON</span>
+      </button>
+      <button class="side-btn" type="button" data-rpanel="settings">
+        <span>Support Split &amp; Brand</span>
+      </button>
+    </nav>
+
+    <div class="card" style="padding:14px;">
+      <div style="font-size:11.5px;color:var(--mut);margin-bottom:4px;">Support Split Policy</div>
+      <div style="font-size:12.5px;line-height:1.45;">
+        <strong style="color:var(--teal);">No chat inbox here.</strong> Cordless 24/7 chat/bot handles streaming &amp; tech; your billing email handles renewals.
       </div>
     </div>
-  </div>
 
-  <div class="mobile-nav" role="navigation" aria-label="Reseller mobile sections">
-    <button class="pill-btn active" data-panel="clients" onclick="switchPanel('clients')">Clients</button>
-    <button class="pill-btn" data-panel="buy" onclick="switchPanel('buy')">Buy Days</button>
-    <button class="pill-btn" data-panel="history" onclick="switchPanel('history')">History</button>
-    <button class="pill-btn" data-panel="automations" onclick="switchPanel('automations')">Automations</button>
-    <button class="pill-btn" data-panel="support" onclick="switchPanel('support')">Support &amp; Settings</button>
-  </div>
+    <div class="sidebar-foot">
+      <div><strong id="sideResellerName" style="color:var(--fg);">Apex Streams</strong></div>
+      <div class="mono" style="font-size:12px;">Code: CORD-8841</div>
+      <a href="auth.html#login" style="color:var(--mut);font-size:12px;">Sign out</a>
+    </div>
+  </aside>
 
-  <div class="app-shell">
-    <aside class="sidebar">
+  <!-- Main -->
+  <div class="app-main">
+    <header class="app-topbar">
       <div>
-        <div class="side-brand">
-          <a href="index.html"><img src="img/cordless-logo.svg" alt="Cordless Show" height="28"></a>
-          <div style="margin-top:8px;font-size:12px;color:var(--teal);font-weight:600;">Reseller Portal · StreamPro</div>
+        <h1 id="pageTitle" style="font-size:21px;">Reseller Business Dashboard</h1>
+        <div class="muted" style="font-size:12.5px;">Manage days stock, client renewals, auto-fill rules, and private crypto top-ups.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="badge badge-teal" style="padding:7px 12px;font-size:13px;">
+          Days Stock: <strong id="topBalance" style="margin-left:4px;">4,280</strong>
         </div>
-        <nav class="side-nav" aria-label="Reseller portal navigation">
-          <button class="side-btn active" data-panel="clients" onclick="switchPanel('clients')"><span>Clients</span><span id="nav-client-count" class="badge badge-mut">6</span></button>
-          <button class="side-btn" data-panel="buy" onclick="switchPanel('buy')"><span>Buy Days (Crypto)</span></button>
-          <button class="side-btn" data-panel="history" onclick="switchPanel('history')"><span>History</span></button>
-          <button class="side-btn" data-panel="automations" onclick="switchPanel('automations')"><span>Automations</span></button>
-          <button class="side-btn" data-panel="support" onclick="switchPanel('support')"><span>Support &amp; Settings</span></button>
-        </nav>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="openModal('registerModal')">+ Register Client</button>
+        <button class="btn btn-primary btn-sm" type="button" onclick="switchResellerPanel('buy')">Buy Days (Crypto)</button>
       </div>
-      <div class="side-foot">
-        <div>Reseller Code: <strong class="mono" style="color:var(--fg);">CORD-8821</strong></div>
-        <div>Client Support Split: <span style="color:var(--teal);">Cordless Tech / Your Billing</span></div>
-        <a href="auth.html#login" class="btn btn-secondary btn-xs" style="margin-top:4px;">Sign Out</a>
-      </div>
-    </aside>
+    </header>
 
-    <div class="main-area">
-      <header class="topbar">
-        <div class="topbar-left">
-          <h1 id="pageTitle" style="font-size:21px;">Clients</h1>
-          <div class="bal-pill">
-            <span class="muted">Days balance:</span>
-            <strong id="topBalance">4,280</strong>
-            <span class="muted">days · ~66d runway</span>
+    <main class="app-content">
+      <!-- PANEL 1: CLIENTS & BUSINESS DASHBOARD -->
+      <section id="rpanel-clients" class="sub-panel active">
+        <!-- 5-Card KPI Strip -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="k-label">Active Clients</div>
+            <div class="k-val" id="kpiActive">4</div>
+            <div class="k-sub" id="kpiTotalSub">6 total assigned</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Total Days Stock</div>
+            <div class="k-val" id="kpiBalance" style="color:var(--teal);">4,280</div>
+            <div class="k-sub">Ready to allocate</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Stock Runway</div>
+            <div class="k-val" id="kpiRunway">~29d</div>
+            <div class="runway-track"><div class="runway-fill" id="runwayBar" style="width:72%;"></div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Auto-Fill Active</div>
+            <div class="k-val" id="kpiAuto" style="color:var(--blue);">3</div>
+            <div class="k-sub">Auto-renewing rules</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Expiring &lt; 7 Days</div>
+            <div class="k-val" id="kpiExpiring" style="color:var(--amber);">1</div>
+            <div class="k-sub">Needs days soon</div>
           </div>
         </div>
-        <div class="topbar-actions">
-          <button class="btn btn-secondary btn-sm" onclick="copyText('https://cordless.show/register?ref=CORD-8821', 'Invite link copied')">Copy Invite Link</button>
-          <button class="btn btn-secondary btn-sm" onclick="switchPanel('buy')">Buy Days</button>
-          <button class="btn btn-primary btn-sm" onclick="openRegisterModal()">+ Register Client</button>
-        </div>
-      </header>
 
-      <main class="content">
-        <!-- PANEL 1: CLIENTS -->
-        <section id="panel-clients" class="panel active">
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="lbl">Days Balance</div>
-              <div class="val" id="kpiBalance">4,280</div>
-              <div class="sub">Available to assign instantly</div>
-            </div>
-            <div class="kpi-card">
-              <div class="lbl">Active Clients</div>
-              <div class="val" id="kpiActive">4</div>
-              <div class="sub" id="kpiTotalSub">6 total assigned clients</div>
-            </div>
-            <div class="kpi-card">
-              <div class="lbl">Expiring Soon (≤ 7d)</div>
-              <div class="val" style="color:var(--amber);" id="kpiExpiring">1</div>
-              <div class="sub">Review or enable auto-fill</div>
-            </div>
-            <div class="kpi-card">
-              <div class="lbl">Auto-fill Active</div>
-              <div class="val" style="color:var(--teal);" id="kpiAuto">3</div>
-              <div class="sub">Refills automatically from balance</div>
-            </div>
+        <!-- Referral Code & Private Invite Link Bar -->
+        <div class="ref-bar">
+          <div>
+            <div style="font-size:12px;color:var(--teal);font-weight:600;margin-bottom:2px;">Your Private Client Invite Link &amp; Referral Code</div>
+            <div class="mono" style="font-size:13px;" id="inviteUrlText">https://cordless.show/register?ref=CORD-8841</div>
           </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-muted mono">Code: CORD-8841</span>
+            <button class="btn btn-outline-teal btn-sm" type="button" onclick="copyText('https://cordless.show/register?ref=CORD-8841','Invite link copied')">Copy Invite Link</button>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="copyText('CORD-8841','Referral code copied')">Copy Code</button>
+          </div>
+        </div>
 
-          <div class="ref-bar">
+        <!-- Smart Filters & Search -->
+        <div class="toolbar">
+          <div class="pills" id="statusPills">
+            <button class="pill active" type="button" data-filter="all">All</button>
+            <button class="pill" type="button" data-filter="Active">Active</button>
+            <button class="pill" type="button" data-filter="Expiring">Expiring soon</button>
+            <button class="pill" type="button" data-filter="Expired">Expired</button>
+            <button class="pill" type="button" data-filter="autofill">Auto-fill ON</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <input id="searchInput" class="input" type="search" placeholder="Search username, name, email…" style="width:220px;padding:7px 11px;">
+            <input id="expFrom" class="input" type="date" aria-label="Expires from" style="width:142px;padding:7px 10px;">
+            <input id="expTo" class="input" type="date" aria-label="Expires to" style="width:142px;padding:7px 10px;">
+            <select id="sortSelect" class="select" aria-label="Sort clients" style="width:155px;padding:7px 10px;">
+              <option value="daysAsc">Days left (low → high)</option>
+              <option value="daysDesc">Days left (high → low)</option>
+              <option value="name">Username (A → Z)</option>
+            </select>
+            <button class="btn btn-ghost btn-xs" type="button" id="clearFiltersBtn">Clear</button>
+          </div>
+        </div>
+
+        <!-- Clients Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Client</th>
+                <th>Registered</th>
+                <th>Days Left</th>
+                <th>Status</th>
+                <th>Expires</th>
+                <th>Auto-Fill</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="clientsTbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;" class="muted">
+          <span id="clientsCountLabel">Showing 6 clients</span>
+          <span>Click any client row or Manage to open the Add / Deduct Days &amp; Auto-fill drawer.</span>
+        </div>
+      </section>
+
+      <!-- PANEL 2: BUY DAYS (CRYPTO) & HISTORY -->
+      <section id="rpanel-buy" class="sub-panel">
+        <div class="panel" style="margin-bottom:20px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
             <div>
-              <div style="font-weight:600;font-size:14px;">Share with new clients</div>
-              <div class="muted" style="font-size:12.5px;">Clients who register with your code or invite link appear automatically below.</div>
+              <h2 style="font-size:22px;margin-bottom:4px;">Buy Wholesale Days with Crypto</h2>
+              <p class="muted" style="font-size:13.5px;">Private reseller-only stock top-ups. Days credit directly to your reseller stock balance after confirmation.</p>
             </div>
-            <div class="ref-items">
-              <div class="ref-chip">
-                <span class="muted">Referral code:</span>
-                <strong class="mono">CORD-8821</strong>
-                <button class="btn btn-xs btn-secondary" onclick="copyText('CORD-8821', 'Referral code copied')">Copy</button>
+            <span class="badge badge-amber">Sample wholesale rates — final numbers TBD</span>
+          </div>
+
+          <div class="tier-grid" id="tierGrid">
+            <div class="tier-card" data-days="500" data-usd="145">
+              <div class="muted" style="font-size:12px;margin-bottom:4px;">Starter Pack · Sample</div>
+              <div style="font-family:var(--disp);font-size:26px;font-weight:800;">500 days</div>
+              <div style="color:var(--teal);font-weight:700;margin-top:4px;">$145 USDT <span class="muted" style="font-weight:400;font-size:12px;">($0.29/day)</span></div>
+            </div>
+            <div class="tier-card selected" data-days="2000" data-usd="520">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span class="muted" style="font-size:12px;">Growth Pack · Sample</span>
+                <span class="badge badge-teal" style="font-size:10.5px;padding:2px 7px;">Popular</span>
               </div>
-              <div class="ref-chip">
-                <span class="muted">Register link:</span>
-                <span class="mono" style="font-size:12px;">cordless.show/register?ref=CORD-8821</span>
-                <button class="btn btn-xs btn-primary" onclick="copyText('https://cordless.show/register?ref=CORD-8821', 'Register link copied')">Copy</button>
-              </div>
+              <div style="font-family:var(--disp);font-size:26px;font-weight:800;">2,000 days</div>
+              <div style="color:var(--teal);font-weight:700;margin-top:4px;">$520 USDT <span class="muted" style="font-weight:400;font-size:12px;">($0.26/day)</span></div>
+            </div>
+            <div class="tier-card" data-days="5000" data-usd="1150">
+              <div class="muted" style="font-size:12px;margin-bottom:4px;">Scale Pack · Sample</div>
+              <div style="font-family:var(--disp);font-size:26px;font-weight:800;">5,000 days</div>
+              <div style="color:var(--teal);font-weight:700;margin-top:4px;">$1,150 USDT <span class="muted" style="font-weight:400;font-size:12px;">($0.23/day)</span></div>
+            </div>
+            <div class="tier-card" data-days="10000" data-usd="2000">
+              <div class="muted" style="font-size:12px;margin-bottom:4px;">Volume Pack · Sample</div>
+              <div style="font-family:var(--disp);font-size:26px;font-weight:800;">10,000 days</div>
+              <div style="color:var(--teal);font-weight:700;margin-top:4px;">$2,000 USDT <span class="muted" style="font-weight:400;font-size:12px;">($0.20/day)</span></div>
             </div>
           </div>
 
-          <div class="filters-bar">
-            <div class="status-pills" id="statusPills">
-              <button class="pill-btn active" data-status="all" onclick="setStatusFilter('all')">All statuses</button>
-              <button class="pill-btn" data-status="active" onclick="setStatusFilter('active')">Active</button>
-              <button class="pill-btn" data-status="expiring" onclick="setStatusFilter('expiring')">Expiring</button>
-              <button class="pill-btn" data-status="expired" onclick="setStatusFilter('expired')">Expired</button>
-              <button class="pill-btn" data-status="initial" onclick="setStatusFilter('initial')">Initial</button>
-              <button class="pill-btn" data-status="autofill" onclick="setStatusFilter('autofill')">Auto-fill ON</button>
-            </div>
-            <div class="filter-inputs">
-              <input class="input" id="searchInput" placeholder="Search username, name, email…" oninput="renderClients()">
-              <input class="input" id="expFrom" type="date" title="Expires from" onchange="renderClients()">
-              <input class="input" id="expTo" type="date" title="Expires to" onchange="renderClients()">
-              <button class="btn btn-secondary btn-sm" onclick="clearFilters()">Clear filters</button>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Username</th>
-                  <th>Name &amp; Email</th>
-                  <th>Registered</th>
-                  <th>Days left</th>
-                  <th>Status</th>
-                  <th>Expires</th>
-                  <th>Auto-fill</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="clientsTbody"></tbody>
-            </table>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;" class="muted">
-            <span id="clientsCountLabel">6 clients</span>
-            <span>Page 1</span>
-          </div>
-        </section>
-
-        <!-- PANEL 2: BUY DAYS (CRYPTO) -->
-        <section id="panel-buy" class="panel">
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px;">
-              <div>
-                <span class="badge badge-teal" style="margin-bottom:8px;">Private Reseller Inventory Only</span>
-                <h2 style="font-size:24px;">Buy Wholesale Days with Crypto</h2>
-                <p class="muted" style="font-size:13.5px;margin-top:4px;">Not visible on the public site. Sample wholesale rates shown pending final admin tier confirmation.</p>
-              </div>
-              <div class="bal-pill"><span class="muted">Current balance:</span><strong id="buyBalance">4,280</strong><span class="muted">days</span></div>
-            </div>
-
-            <div class="tier-grid" id="tierGrid">
-              <div class="tier-card" data-days="500" data-rate="0.22" data-disc="0" onclick="selectTier(this)">
-                <span class="badge badge-mut">Starter Pack</span>
-                <div class="days">500 days</div>
-                <div class="price">$0.22 / day · Sample rate</div>
-                <div style="margin-top:10px;font-weight:700;font-size:18px;">$110.00</div>
-              </div>
-              <div class="tier-card selected" data-days="1500" data-rate="0.19" data-disc="14" onclick="selectTier(this)">
-                <span class="badge badge-teal">14% off · Popular</span>
-                <div class="days">1,500 days</div>
-                <div class="price">$0.19 / day · Sample rate</div>
-                <div style="margin-top:10px;font-weight:700;font-size:18px;">$285.00</div>
-              </div>
-              <div class="tier-card" data-days="5000" data-rate="0.16" data-disc="27" onclick="selectTier(this)">
-                <span class="badge badge-blue">27% off · Growth</span>
-                <div class="days">5,000 days</div>
-                <div class="price">$0.16 / day · Sample rate</div>
-                <div style="margin-top:10px;font-weight:700;font-size:18px;">$800.00</div>
-              </div>
-              <div class="tier-card" data-days="15000" data-rate="0.13" data-disc="41" onclick="selectTier(this)">
-                <span class="badge badge-amber">41% off · Agency</span>
-                <div class="days">15,000 days</div>
-                <div class="price">$0.13 / day · Sample rate</div>
-                <div style="margin-top:10px;font-weight:700;font-size:18px;">$1,950.00</div>
-              </div>
-            </div>
-
-            <div class="card-raised" style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-              <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;">
-                <div>
-                  <div class="muted" style="font-size:12px;">Selected Days</div>
-                  <div style="font-family:var(--disp);font-size:22px;font-weight:700;" id="sumDays">1,500 days</div>
-                </div>
-                <div>
-                  <div class="muted" style="font-size:12px;">Price per day</div>
-                  <div style="font-weight:600;" id="sumRate">$0.19 / day</div>
-                </div>
-                <div>
-                  <div class="muted" style="font-size:12px;">Discount</div>
-                  <div style="color:var(--teal);font-weight:600;" id="sumDisc">14% off</div>
-                </div>
-                <div>
-                  <div class="muted" style="font-size:12px;">Total</div>
-                  <div style="font-family:var(--disp);font-size:22px;font-weight:700;" id="sumTotal">$285.00</div>
-                </div>
-              </div>
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <select class="select" id="cryptoCoin" style="width:auto;">
-                  <option>USDT (TRC-20)</option>
-                  <option>USDT (ERC-20)</option>
-                  <option>USDC (BEP-20)</option>
-                  <option>BTC</option>
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div class="field" style="min-width:190px;">
+                <label for="cryptoCoin">Payment Currency</label>
+                <select id="cryptoCoin" class="select">
+                  <option value="USDT-TRC20">USDT (TRC-20)</option>
+                  <option value="USDT-ERC20">USDT (ERC-20)</option>
+                  <option value="BTC">Bitcoin (BTC)</option>
+                  <option value="ETH">Ethereum (ETH)</option>
                 </select>
-                <button class="btn btn-primary" onclick="buyWithCrypto()">Buy with crypto</button>
+              </div>
+              <div>
+                <div class="muted" style="font-size:12px;">Selected Top-Up (Sample Rate)</div>
+                <div style="font-family:var(--disp);font-size:19px;font-weight:700;" id="selectedPackSummary">2,000 days · $520 USDT</div>
               </div>
             </div>
+            <button class="btn btn-primary" type="button" id="createInvoiceBtn">Generate Crypto Invoice</button>
           </div>
+        </div>
 
-          <div class="card">
-            <h3 style="font-size:18px;margin-bottom:14px;">Recent Crypto Purchases</h3>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Date</th><th>Transaction ID</th><th>Days</th><th>Amount</th><th>Status</th></tr>
-                </thead>
-                <tbody id="buyRecentTbody"></tbody>
-              </table>
+        <!-- 2-Tab History: Days Activity & Crypto Purchases -->
+        <div class="panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <h3 style="font-size:18px;">Stock &amp; Purchase History</h3>
+            <div class="pills">
+              <button class="pill active" type="button" data-hist="activity">Days Activity</button>
+              <button class="pill" type="button" data-hist="purchases">Crypto Purchases</button>
             </div>
           </div>
-        </section>
-
-        <!-- PANEL 3: HISTORY -->
-        <section id="panel-history" class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-            <div class="subtabs">
-              <button class="subtab active" id="htab-activity" onclick="switchHistoryTab('activity')">Days activity</button>
-              <button class="subtab" id="htab-purchases" onclick="switchHistoryTab('purchases')">Purchases</button>
-            </div>
-            <span class="muted" style="font-size:13px;">Tracks purchases, manual adds, auto-refills, and deducted days</span>
-          </div>
-
           <div id="hist-activity" class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Date</th><th>Type</th><th>Where it went</th><th>Days</th><th>Balance after</th></tr>
-              </thead>
+              <thead><tr><th>Date</th><th>Action</th><th>Client</th><th>Days Delta</th><th>Stock After</th></tr></thead>
               <tbody id="activityTbody"></tbody>
             </table>
           </div>
-
           <div id="hist-purchases" class="table-wrap" style="display:none;">
             <table>
-              <thead>
-                <tr><th>Date</th><th>Transaction ID</th><th>Days</th><th>Amount</th><th>Status</th></tr>
-              </thead>
+              <thead><tr><th>Invoice</th><th>Date</th><th>Pack</th><th>Asset</th><th>Sample Amount</th><th>Status</th></tr></thead>
               <tbody id="purchasesTbody"></tbody>
             </table>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- PANEL 4: AUTOMATIONS -->
-        <section id="panel-automations" class="panel">
-          <div class="two-col">
-            <div class="card">
-              <h3 style="font-size:19px;margin-bottom:8px;">Default Auto-Fill Rule</h3>
-              <p class="muted" style="font-size:13.5px;margin-bottom:16px;">Applied when you enable Auto-fill on a client account. Can be overridden per client.</p>
-              <div class="form-stack">
-                <div class="field">
-                  <label>When days left are ≤</label>
-                  <input class="input" id="autoThresh" type="number" value="5" min="1" max="30">
-                </div>
-                <div class="field">
-                  <label>Automatically add days</label>
-                  <input class="input" id="autoAdd" type="number" value="30" min="1" max="365">
-                </div>
-                <button class="btn btn-primary btn-sm" style="align-self:flex-start;" onclick="toast('Default auto-fill template saved.')">Save Default Rule</button>
-              </div>
+      <!-- PANEL 3: AUTOMATIONS -->
+      <section id="rpanel-auto" class="sub-panel">
+        <div class="panel" style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <h2 style="font-size:22px;margin-bottom:6px;">Reseller Automations</h2>
+            <p class="muted" style="font-size:14px;">Keep active clients streaming without manual chasing and protect your days stock from running dry.</p>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <strong style="display:block;font-size:14.5px;">Default Auto-Fill for New Clients</strong>
+              <span class="muted" style="font-size:13px;">Automatically add 30 days when a client reaches ≤ 3 days left (while stock is available).</span>
             </div>
+            <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--teal);" onchange="showToast('Default auto-fill preference saved')">
+          </div>
+          <div class="toggle-row">
+            <div>
+              <strong style="display:block;font-size:14.5px;">Low Stock Runway Alert</strong>
+              <span class="muted" style="font-size:13px;">Notify me via email &amp; Telegram when total days stock drops below 500 days (~10 days runway).</span>
+            </div>
+            <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--teal);" onchange="showToast('Low stock alert updated')">
+          </div>
+          <div class="toggle-row">
+            <div>
+              <strong style="display:block;font-size:14.5px;">Expiring-Soon Daily Digest (&lt; 7 Days)</strong>
+              <span class="muted" style="font-size:13px;">Send a daily summary of clients with Auto-fill OFF who expire within 7 days.</span>
+            </div>
+            <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--teal);" onchange="showToast('Daily expiry digest updated')">
+          </div>
+        </div>
+      </section>
 
-            <div class="card">
-              <h3 style="font-size:19px;margin-bottom:8px;">Low-Balance &amp; Expiry Alerts</h3>
-              <p class="muted" style="font-size:13.5px;margin-bottom:16px;">Stay ahead of balance depletion before auto-refills fail.</p>
-              <div class="form-stack">
-                <div class="field">
-                  <label>Alert me when reseller balance drops below (days)</label>
-                  <input class="input" type="number" value="500" min="30">
-                </div>
-                <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;">
-                  <input type="checkbox" checked style="accent-color:var(--teal);"> Email alert 5 days before non-autofill clients expire
-                </label>
-                <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;">
-                  <input type="checkbox" checked style="accent-color:var(--teal);"> Notify me if an auto-refill is skipped due to low balance
-                </label>
-                <button class="btn btn-secondary btn-sm" style="align-self:flex-start;" onclick="toast('Alert preferences updated.')">Save Alerts</button>
+      <!-- PANEL 4: SUPPORT SPLIT & BRAND SETTINGS (NO INBOX) -->
+      <section id="rpanel-settings" class="sub-panel">
+        <div class="split-grid">
+          <div class="panel">
+            <h2 style="font-size:21px;margin-bottom:6px;">Reseller Billing Contact &amp; Brand</h2>
+            <p class="muted" style="font-size:13.5px;margin-bottom:18px;">Shown to every client assigned to your reseller code on their Subscriptions and Support pages.</p>
+            <form id="settingsForm" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="field">
+                <label for="setBrandName">Reseller Display Name</label>
+                <input id="setBrandName" class="input" type="text" value="Apex Streams" required>
               </div>
+              <div class="field">
+                <label for="setBillingEmail">Client Billing &amp; Renewal Support Email</label>
+                <input id="setBillingEmail" class="input" type="email" value="billing@apexstreams.example" required>
+                <span class="hint">Used for renewals, day extensions, and non-technical client inquiries.</span>
+              </div>
+              <button class="btn btn-primary" type="submit">Save Support Settings</button>
+            </form>
+          </div>
+
+          <div class="panel" style="display:flex;flex-direction:column;gap:14px;">
+            <span class="badge badge-teal" style="align-self:flex-start;">Support Split · No Reseller Chat Inbox</span>
+            <h2 style="font-size:21px;">How your clients get support</h2>
+            <div class="card">
+              <strong style="display:block;color:var(--teal);margin-bottom:4px;">1. Streaming, Apps &amp; Technical Issues → Cordless 24/7</strong>
+              <p class="muted" style="font-size:13.5px;">Handled directly inside the Client Portal by Cordless Technical Support Chat &amp; AI Setup Bot (<span class="mono">support@cordless.show</span>). You never troubleshoot buffering or FireStick installs.</p>
+            </div>
+            <div class="card">
+              <strong style="display:block;color:var(--amber);margin-bottom:4px;">2. Billing, Renewals &amp; Days → Your Email</strong>
+              <p class="muted" style="font-size:13.5px;">Clients see your contact banner: <strong id="previewBillingBanner" style="color:var(--fg);">Apex Streams · billing@apexstreams.example</strong> on their Subscriptions and Support pages.</p>
             </div>
           </div>
-        </section>
-
-        <!-- PANEL 5: SUPPORT & BRAND SETTINGS (REPLACES v9 INBOX!) -->
-        <section id="panel-support" class="panel">
-          <div class="card" style="border-color:rgba(25,230,193,0.3);">
-            <span class="badge badge-teal" style="margin-bottom:10px;">Support Split Architecture (No Reseller Inbox)</span>
-            <h2 style="font-size:23px;margin-bottom:6px;">How your clients get support</h2>
-            <p class="muted" style="font-size:14px;">Reseller-to-customer chat inbox has been removed so you never have to staff live streaming support. Issues route cleanly by topic:</p>
-            <div class="two-col" style="margin-top:18px;">
-              <div class="card-raised">
-                <span class="badge badge-blue" style="margin-bottom:10px;">Billing &amp; Renewals → Your Email</span>
-                <h3 style="font-size:17px;margin-bottom:6px;">Reseller Billing Support</h3>
-                <p class="muted" style="font-size:13.5px;margin-bottom:14px;">Shown on every client's Subscriptions &amp; Support page ("Managed by your reseller").</p>
-                <div class="form-stack">
-                  <div class="field">
-                    <label for="resellerSupportEmail">Billing Support Email</label>
-                    <input class="input" id="resellerSupportEmail" type="email" value="billing@streampro.example">
-                  </div>
-                  <div class="field">
-                    <label for="resellerDisplay">Reseller Display Name</label>
-                    <input class="input" id="resellerDisplay" value="StreamPro Media">
-                  </div>
-                  <button class="btn btn-primary btn-sm" style="align-self:flex-start;" onclick="toast('Billing support email updated for all assigned clients.')">Save Support Settings</button>
-                </div>
-              </div>
-
-              <div class="card-raised">
-                <span class="badge badge-teal" style="margin-bottom:10px;">Streaming &amp; Tech → Cordless 24/7</span>
-                <h3 style="font-size:17px;margin-bottom:6px;">Cordless Technical Support</h3>
-                <p class="muted" style="font-size:13.5px;margin-bottom:14px;">Handled automatically inside every client's portal via Cordless Chat &amp; AI Troubleshooting Bot.</p>
-                <ul style="padding-left:18px;font-size:13.5px;color:var(--mut);display:flex;flex-direction:column;gap:8px;">
-                  <li>App installation (FireStick, TIVImate, Startup Show, Flex IPTV, Kodi, VLC)</li>
-                  <li>Playback buffering, EPG sync, and playlist setup</li>
-                  <li>Device removal limits (2 removals/week) &amp; password resets</li>
-                  <li>Zero CableRebel branding — 100% Cordless Show support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+        </div>
+      </section>
+    </main>
   </div>
+</div>
 
-  <!-- CLIENT DETAIL DRAWER (Add Days, Deduct Days, Auto-fill) -->
-  <div class="drawer-overlay" id="clientDrawerOverlay" onclick="if(event.target===this)closeDrawer()">
-    <div class="drawer" role="dialog" aria-label="Manage Client">
-      <div class="modal-head" style="margin-bottom:0;">
-        <div>
-          <h3 id="d-username" style="font-size:21px;">newclac</h3>
-          <div class="muted" style="font-size:13px;" id="d-meta">New Clac · newclac@example.com</div>
-        </div>
-        <button class="modal-close" onclick="closeDrawer()" aria-label="Close">×</button>
+<!-- Client Detail Slide-Over Drawer (Add Days, Deduct Days, Auto-fill, Pause/Resume, History) -->
+<div id="clientDrawerOverlay" class="drawer-overlay" aria-hidden="true">
+  <div class="drawer" role="dialog" aria-label="Manage Client">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <h2 id="drUsername" style="font-size:20px;">marcus_tv</h2>
+        <div id="drClientSub" class="muted" style="font-size:13px;">Marcus Vega · marcus@example.com</div>
       </div>
+      <button class="btn btn-ghost btn-xs" type="button" onclick="closeDrawer()">Close</button>
+    </div>
 
-      <div class="card-raised" style="display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <div class="muted" style="font-size:12px;">Remaining Subscription</div>
-          <div style="font-family:var(--disp);font-size:24px;font-weight:700;" id="d-daysLeft">18 days</div>
-        </div>
-        <div style="text-align:right;">
-          <div id="d-statusBadge"></div>
-          <div class="muted" style="font-size:12px;margin-top:4px;" id="d-expires">Expires Jan 08, 2027</div>
-        </div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="muted" style="font-size:12px;">Current Days Left</div>
+        <div id="drDaysLeft" style="font-family:var(--disp);font-size:28px;font-weight:800;color:var(--teal);">42 days</div>
       </div>
-
-      <div class="drawer-tabs">
-        <button class="dtab active" data-dtab="add" onclick="switchDrawerTab('add')">Add days</button>
-        <button class="dtab" data-dtab="deduct" onclick="switchDrawerTab('deduct')">Deduct days</button>
-        <button class="dtab" data-dtab="autofill" onclick="switchDrawerTab('autofill')">Auto-fill</button>
+      <div style="text-align:right;">
+        <div id="drStatusBadge"></div>
+        <div id="drExpires" class="muted" style="font-size:12px;margin-top:4px;">Expires 2027-02-01</div>
       </div>
+    </div>
 
-      <!-- Add Days -->
-      <div id="dpanel-add" class="form-stack">
-        <p class="muted" style="font-size:13px;">Add days from your reseller balance directly to this client's subscription.</p>
-        <div class="quick-days">
-          <button class="qday" onclick="setAddDays(7)">+7d</button>
-          <button class="qday active" onclick="setAddDays(30)">+30d</button>
-          <button class="qday" onclick="setAddDays(90)">+90d</button>
-          <button class="qday" onclick="setAddDays(365)">+365d</button>
-        </div>
-        <div class="field">
-          <label for="addDaysInput">Days to add</label>
-          <input class="input" id="addDaysInput" type="number" value="30" min="1">
-        </div>
-        <button class="btn btn-primary" onclick="confirmAddDays()">Add days</button>
+    <!-- Add Days -->
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <strong style="font-size:14px;">Add Days (from your stock)</strong>
+      <div class="chip-row">
+        <button class="chip" type="button" onclick="setAddDays(7)">+7d</button>
+        <button class="chip" type="button" onclick="setAddDays(30)">+30d</button>
+        <button class="chip" type="button" onclick="setAddDays(90)">+90d</button>
+        <button class="chip" type="button" onclick="setAddDays(365)">+365d</button>
       </div>
-
-      <!-- Deduct Days (Jayson's live deductDaysModal!) -->
-      <div id="dpanel-deduct" class="form-stack" style="display:none;">
-        <p class="muted" style="font-size:13px;" id="deductDesc">Remove days from this client's subscription and return them to your balance. Up to 18 days can be deducted.</p>
-        <div class="field">
-          <label for="deductDaysInput">Days to deduct</label>
-          <input class="input" id="deductDaysInput" type="number" value="7" min="1">
-        </div>
-        <button class="btn btn-danger" onclick="confirmDeductDays()">Deduct days</button>
+      <div style="display:flex;gap:8px;">
+        <input id="addDaysInput" class="input" type="number" min="1" value="30">
+        <button class="btn btn-primary btn-sm" type="button" onclick="applyAddDays()">Add Days</button>
       </div>
+    </div>
 
-      <!-- Auto-fill Rule (Jayson's live autofillModal!) -->
-      <div id="dpanel-autofill" class="form-stack" style="display:none;">
-        <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;">
-          <input type="checkbox" id="afActive" style="accent-color:var(--teal);"> Active auto-fill rule
+    <!-- Deduct Days (Jayson's live mechanic) -->
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <strong style="font-size:14px;color:var(--red);">Deduct Days (returns to your stock)</strong>
+      <span class="muted" style="font-size:12px;" id="deductMaxHint">Max deductible: 42 days</span>
+      <div style="display:flex;gap:8px;">
+        <input id="deductDaysInput" class="input" type="number" min="1" value="7">
+        <button class="btn btn-danger btn-sm" type="button" onclick="applyDeductDays()">Deduct</button>
+      </div>
+    </div>
+
+    <!-- Auto-Fill Rule -->
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong style="font-size:14px;">Auto-Fill Rule</strong>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+          <input id="drAutoToggle" type="checkbox" style="accent-color:var(--teal);"> Active
         </label>
-        <div class="field">
-          <label for="afThreshold">When days left are ≤</label>
-          <input class="input" id="afThreshold" type="number" value="5" min="1" max="30">
-        </div>
-        <div class="field">
-          <label for="afAddDays">Add days</label>
-          <input class="input" id="afAddDays" type="number" value="30" min="1" max="365">
-        </div>
-        <button class="btn btn-primary" onclick="saveAutofillRule()">Save rule</button>
       </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="field"><label>When ≤ days left</label><input id="drAutoThreshold" class="input" type="number" min="1" value="3"></div>
+        <div class="field"><label>Add days</label><input id="drAutoAdd" class="input" type="number" min="1" value="30"></div>
+      </div>
+      <button class="btn btn-outline-teal btn-sm" type="button" onclick="saveAutoRule()">Save Auto-Fill Rule</button>
+    </div>
+
+    <!-- Pause / Resume & Renewal History -->
+    <div style="display:flex;gap:8px;">
+      <button id="drPauseBtn" class="btn btn-ghost btn-sm" type="button" style="flex:1;" onclick="togglePauseClient()">Pause Client</button>
+    </div>
+    <div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Recent Client Activity</div>
+      <div id="drHistoryList" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;"></div>
     </div>
   </div>
+</div>
 
-  <!-- REGISTER CLIENT MODAL (Jayson's live registerClientModal!) -->
-  <div class="overlay" id="registerModal" onclick="if(event.target===this)closeRegisterModal()">
-    <div class="modal" role="dialog" aria-label="Register a client">
-      <div class="modal-head">
-        <div>
-          <h3 style="font-size:21px;">Register a client</h3>
-          <p class="muted" style="font-size:13px;margin-top:3px;">The client is created under your account and appears in your clients list.</p>
-        </div>
-        <button class="modal-close" onclick="closeRegisterModal()" aria-label="Close">×</button>
-      </div>
-
-      <form id="regClientForm" class="form-stack">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div class="field"><label>First name</label><input class="input" id="rc-first" required placeholder="Maya"></div>
-          <div class="field"><label>Last name</label><input class="input" id="rc-last" required placeholder="Chen"></div>
-        </div>
-        <div class="field"><label>Username</label><input class="input" id="rc-user" required placeholder="maya_watch" pattern="[A-Za-z0-9_]+"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div class="field"><label>Email</label><input class="input" id="rc-email" type="email" required placeholder="maya@example.com"></div>
-          <div class="field"><label>Phone number</label><input class="input" id="rc-phone" type="tel" required placeholder="+1 555 204 9981"></div>
-        </div>
-        <div class="field">
-          <label>Days to assign now</label>
-          <input class="input" id="rc-days" type="number" min="0" value="30">
-          <span class="hint" id="rc-balHint">Optional. Your balance: 4,280 days.</span>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="closeRegisterModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary btn-sm">Register client</button>
-        </div>
-      </form>
-
-      <div id="regClientSuccess" style="display:none;" class="form-stack">
-        <div class="card-raised">
-          <span class="badge badge-teal" style="margin-bottom:8px;">Client registered</span>
-          <p class="muted" style="font-size:13px;margin-bottom:12px;">Share these login details with your client.</p>
-          <div class="mono" style="font-size:13px;line-height:1.7;" id="regSuccessDetails"></div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn btn-secondary btn-sm" onclick="copyText(document.getElementById('regSuccessDetails').textContent, 'Client details copied')">Copy Details</button>
-          <button class="btn btn-primary btn-sm" onclick="closeRegisterModal()">Done</button>
-        </div>
-      </div>
+<!-- Register Client Modal -->
+<div id="registerModal" class="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-label="Register Client">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h2 style="font-size:20px;">Register New Client</h2>
+      <button class="btn btn-ghost btn-xs" type="button" onclick="closeModal('registerModal')">Close</button>
     </div>
+    <p class="muted" style="font-size:13px;margin-bottom:16px;">Create a client account directly under <span class="mono">CORD-8841</span> and optionally assign initial days now.</p>
+    <form id="resellerRegClientForm" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field"><label>First Name</label><input id="rcFirst" class="input" required placeholder="Nadia"></div>
+        <div class="field"><label>Last Name</label><input id="rcLast" class="input" required placeholder="Khoury"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field"><label>Username</label><input id="rcUser" class="input mono" required placeholder="nadia_stream"></div>
+        <div class="field"><label>Email</label><input id="rcEmail" class="input" type="email" required placeholder="nadia@example.com"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field"><label>Phone</label><input id="rcPhone" class="input" required placeholder="+1 555 013 9901"></div>
+        <div class="field"><label>Assign Days Now (optional)</label><input id="rcDays" class="input" type="number" min="0" value="30"></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Create Client &amp; Assign Days</button>
+    </form>
   </div>
+</div>
 
-  <div class="toast" id="toast"></div>
+<div id="toast" class="toast" role="status"></div>
 
-  <script>
-    let balance = 4280;
-    let statusFilter = 'all';
-    let selectedClientIdx = 0;
+<script>
+let stockBalance = 4280;
+let activeFilter = 'all';
+let selectedClientId = null;
+let selectedPack = { days: 2000, usd: 520 };
 
-    const clients = [
-      { username: 'newclac', name: 'New Clac', email: 'newclac@example.com', registered: '2026-11-12', daysLeft: 18, expires: '2027-01-08', status: 'active', autofill: { active: true, threshold: 5, addDays: 30 } },
-      { username: 'marco_tv', name: 'Marco Silva', email: 'marco@example.com', registered: '2026-10-04', daysLeft: 3, expires: '2026-12-24', status: 'expiring', autofill: { active: true, threshold: 3, addDays: 30 } },
-      { username: 'sarah_stream', name: 'Sarah Patel', email: 'sarah.p@example.com', registered: '2026-09-21', daysLeft: 86, expires: '2027-03-17', status: 'active', autofill: { active: true, threshold: 7, addDays: 90 } },
-      { username: 'david_k', name: 'David Kim', email: 'dkim@example.com', registered: '2026-08-15', daysLeft: 0, expires: '2026-12-10', status: 'expired', autofill: { active: false, threshold: 5, addDays: 30 } },
-      { username: 'elena_hd', name: 'Elena Rossi', email: 'elena.r@example.com', registered: '2026-12-19', daysLeft: 0, expires: '—', status: 'initial', autofill: { active: false, threshold: 5, addDays: 30 } },
-      { username: 'omar_box', name: 'Omar Hassan', email: 'omar@example.com', registered: '2026-11-28', daysLeft: 42, expires: '2027-02-01', status: 'active', autofill: { active: false, threshold: 5, addDays: 30 } },
-    ];
+const clients = [
+  { id: 1, user: 'marcus_tv', name: 'Marcus Vega', email: 'marcus@example.com', reg: '2026-09-12', days: 42, status: 'Active', exp: '2027-02-01', auto: true, autoTh: 3, autoAdd: 30, paused: false, hist: ['2026-12-01 · +30d (Auto-fill)', '2026-11-01 · +30d (Manual)'] },
+  { id: 2, user: 'elena_stream', name: 'Elena Rostova', email: 'elena@example.com', reg: '2026-10-04', days: 4, status: 'Expiring', exp: '2026-12-25', auto: false, autoTh: 3, autoAdd: 30, paused: false, hist: ['2026-11-25 · +30d (Manual)'] },
+  { id: 3, user: 'devon_4k', name: 'Devon Brooks', email: 'devon@example.com', reg: '2026-08-19', days: 118, status: 'Active', exp: '2027-04-18', auto: true, autoTh: 5, autoAdd: 90, paused: false, hist: ['2026-10-18 · +90d (Manual)'] },
+  { id: 4, user: 'sofia_living', name: 'Sofia Lind', email: 'sofia@example.com', reg: '2026-07-02', days: 0, status: 'Expired', exp: '2026-12-10', auto: false, autoTh: 3, autoAdd: 30, paused: false, hist: ['2026-11-10 · +30d (Manual)'] },
+  { id: 5, user: 'tariq_sports', name: 'Tariq Mansour', email: 'tariq@example.com', reg: '2026-11-15', days: 26, status: 'Active', exp: '2027-01-16', auto: true, autoTh: 3, autoAdd: 30, paused: false, hist: ['2026-12-16 · +30d (Auto-fill)'] },
+  { id: 6, user: 'hannah_home', name: 'Hannah Park', email: 'hannah@example.com', reg: '2026-12-18', days: 14, status: 'Active', exp: '2027-01-04', auto: false, autoTh: 3, autoAdd: 30, paused: false, hist: ['2026-12-18 · +14d (Initial)'] }
+];
 
-    const activity = [
-      { date: '2026-12-20 18:14', type: 'Manual add', target: 'newclac', days: '-30', balanceAfter: 4280 },
-      { date: '2026-12-19 09:40', type: 'Auto-refill', target: 'sarah_stream', days: '-90', balanceAfter: 4310 },
-      { date: '2026-12-18 14:22', type: 'Deducted from client', target: 'david_k', days: '+15', balanceAfter: 4400 },
-      { date: '2026-12-15 11:05', type: 'Purchase', target: 'To your balance', days: '+1,500', balanceAfter: 4385 },
-    ];
+const activityLog = [
+  { date: '2026-12-21', action: 'Add Days', client: 'marcus_tv', delta: '+30d', after: '4,280' },
+  { date: '2026-12-19', action: 'Deduct Days', client: 'hannah_home', delta: '-7d', after: '4,310' },
+  { date: '2026-12-18', action: 'Register Client', client: 'hannah_home', delta: '+21d', after: '4,303' },
+  { date: '2026-12-16', action: 'Auto-Fill', client: 'tariq_sports', delta: '+30d', after: '4,324' }
+];
 
-    const purchases = [
-      { date: '2026-12-15 11:05', tx: 'TX-98421-TRC20', days: '1,500', amount: '$285.00', status: 'Approved' },
-      { date: '2026-11-29 16:40', tx: 'TX-94108-TRC20', days: '5,000', amount: '$800.00', status: 'Approved' },
-      { date: '2026-11-10 08:12', tx: 'TX-89331-BTC', days: '500', amount: '$110.00', status: 'Approved' },
-    ];
+const purchases = [
+  { id: 'INV-9042', date: '2026-12-15', pack: '2,000 days', asset: 'USDT-TRC20', usd: '$520 (Sample)', status: 'Confirmed' },
+  { id: 'INV-8891', date: '2026-11-28', pack: '5,000 days', asset: 'USDT-TRC20', usd: '$1,150 (Sample)', status: 'Confirmed' },
+  { id: 'INV-8710', date: '2026-11-04', pack: '500 days', asset: 'BTC', usd: '$145 (Sample)', status: 'Expired' }
+];
 
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 3200);
-    }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+function copyText(txt, msg) {
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+  showToast(msg);
+}
+function statusBadge(st, paused) {
+  if (paused) return '<span class="badge badge-muted">Paused</span>';
+  if (st === 'Active') return '<span class="badge badge-teal">Active</span>';
+  if (st === 'Expiring') return '<span class="badge badge-amber">Expiring</span>';
+  if (st === 'Expired') return '<span class="badge badge-red">Expired</span>';
+  return '<span class="badge badge-blue">' + st + '</span>';
+}
+function calcStatus(days) {
+  if (days <= 0) return 'Expired';
+  if (days <= 7) return 'Expiring';
+  return 'Active';
+}
+function switchResellerPanel(name) {
+  document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id === 'rpanel-' + name));
+  document.querySelectorAll('[data-rpanel]').forEach(b => b.classList.toggle('active', b.dataset.rpanel === name));
+  const titles = { clients: 'Reseller Business Dashboard', buy: 'Buy Wholesale Days & History', auto: 'Automations', settings: 'Support Split & Brand Settings' };
+  document.getElementById('pageTitle').textContent = titles[name] || 'Reseller Portal';
+}
+document.querySelectorAll('[data-rpanel]').forEach(b => b.addEventListener('click', () => switchResellerPanel(b.dataset.rpanel)));
 
-    function copyText(txt, msg) {
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-      toast(msg || 'Copied');
-    }
+function updateKPIs() {
+  const active = clients.filter(c => c.status === 'Active' || c.status === 'Expiring').length;
+  const expiring = clients.filter(c => c.days > 0 && c.days <= 7).length;
+  const autoOn = clients.filter(c => c.auto).length;
+  const runway = Math.max(1, Math.round(stockBalance / Math.max(1, active * 30 / 1)));
+  document.getElementById('topBalance').textContent = stockBalance.toLocaleString();
+  document.getElementById('kpiBalance').textContent = stockBalance.toLocaleString();
+  document.getElementById('kpiActive').textContent = active;
+  document.getElementById('kpiTotalSub').textContent = clients.length + ' total assigned';
+  document.getElementById('kpiExpiring').textContent = expiring;
+  document.getElementById('kpiAuto').textContent = autoOn;
+  document.getElementById('kpiRunway').textContent = '~' + Math.min(999, Math.round(stockBalance / 148)) + 'd';
+  document.getElementById('navClientCount').textContent = clients.length;
+  document.getElementById('navAutoCount').textContent = autoOn + ' ON';
+}
 
-    function statusBadge(st) {
-      if (st === 'active') return '<span class="badge badge-teal">Active</span>';
-      if (st === 'expiring') return '<span class="badge badge-amber">Expiring</span>';
-      if (st === 'expired') return '<span class="badge badge-red">Expired</span>';
-      return '<span class="badge badge-blue">Initial</span>';
-    }
+function renderClients() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const from = document.getElementById('expFrom').value;
+  const to = document.getElementById('expTo').value;
+  const sort = document.getElementById('sortSelect').value;
 
-    function updateBalances() {
-      const fmt = balance.toLocaleString();
-      document.getElementById('topBalance').textContent = fmt;
-      document.getElementById('kpiBalance').textContent = fmt;
-      document.getElementById('buyBalance').textContent = fmt;
-      document.getElementById('rc-balHint').textContent = 'Optional. Your balance: ' + fmt + ' days.';
-    }
+  let list = clients.filter(c => {
+    if (activeFilter === 'Active' && c.status !== 'Active') return false;
+    if (activeFilter === 'Expiring' && c.status !== 'Expiring') return false;
+    if (activeFilter === 'Expired' && c.status !== 'Expired') return false;
+    if (activeFilter === 'autofill' && !c.auto) return false;
+    if (q && !(c.user.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q))) return false;
+    if (from && c.exp < from) return false;
+    if (to && c.exp > to) return false;
+    return true;
+  });
 
-    function renderClients() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const from = document.getElementById('expFrom').value;
-      const to = document.getElementById('expTo').value;
+  if (sort === 'daysAsc') list.sort((a,b) => a.days - b.days);
+  if (sort === 'daysDesc') list.sort((a,b) => b.days - a.days);
+  if (sort === 'name') list.sort((a,b) => a.user.localeCompare(b.user));
 
-      const filtered = clients.map((c, idx) => ({ ...c, idx })).filter(c => {
-        if (statusFilter === 'autofill' && !c.autofill.active) return false;
-        if (statusFilter !== 'all' && statusFilter !== 'autofill' && c.status !== statusFilter) return false;
-        if (q && !(c.username.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q))) return false;
-        if (from && c.expires !== '—' && c.expires < from) return false;
-        if (to && c.expires !== '—' && c.expires > to) return false;
-        return true;
-      });
+  document.getElementById('clientsTbody').innerHTML = list.map(c => `
+    <tr>
+      <td><strong class="mono">${c.user}</strong></td>
+      <td><div>${c.name}</div><div class="muted" style="font-size:12px;">${c.email}</div></td>
+      <td class="muted">${c.reg}</td>
+      <td><strong>${c.days}d</strong></td>
+      <td>${statusBadge(c.status, c.paused)}</td>
+      <td class="muted">${c.exp}</td>
+      <td>${c.auto ? '<span class="badge badge-blue">ON · +' + c.autoAdd + 'd</span>' : '<span class="badge badge-muted">OFF</span>'}</td>
+      <td>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline-teal btn-xs" type="button" onclick="openDrawer(${c.id})">+Days</button>
+          <button class="btn btn-danger btn-xs" type="button" onclick="openDrawer(${c.id})">-Days</button>
+          <button class="btn btn-ghost btn-xs" type="button" onclick="openDrawer(${c.id})">Manage</button>
+        </div>
+      </td>
+    </tr>`).join('');
+  document.getElementById('clientsCountLabel').textContent = 'Showing ' + list.length + ' of ' + clients.length + ' clients';
+  updateKPIs();
+}
 
-      const tbody = document.getElementById('clientsTbody');
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:28px;" class="muted">No clients match these filters.</td></tr>';
-      } else {
-        tbody.innerHTML = filtered.map(c => `
-          <tr>
-            <td><strong>${c.username}</strong></td>
-            <td><div>${c.name}</div><div class="muted" style="font-size:12px;">${c.email}</div></td>
-            <td class="muted">${c.registered}</td>
-            <td><strong>${c.daysLeft}</strong></td>
-            <td>${statusBadge(c.status)}</td>
-            <td class="muted">${c.expires}</td>
-            <td style="font-size:12.5px;">${c.autofill.active ? '<span style="color:var(--teal);">when ≤ ' + c.autofill.threshold + ' left, add ' + c.autofill.addDays + '</span>' : '<span class="muted">Off</span>'}</td>
-            <td>
-              <div class="row-actions">
-                <button class="btn btn-primary btn-xs" onclick="openDrawer(${c.idx}, 'add')">Add days</button>
-                <button class="btn btn-danger btn-xs" onclick="openDrawer(${c.idx}, 'deduct')" ${c.daysLeft <= 0 ? 'disabled style="opacity:0.45;"' : ''}>Deduct</button>
-                <button class="btn btn-secondary btn-xs" onclick="openDrawer(${c.idx}, 'autofill')">Auto-fill</button>
-              </div>
-            </td>
-          </tr>
-        `).join('');
-      }
+function renderHistory() {
+  document.getElementById('activityTbody').innerHTML = activityLog.map(a => `
+    <tr><td class="muted">${a.date}</td><td><strong>${a.action}</strong></td><td class="mono">${a.client}</td><td>${a.delta}</td><td>${a.after}</td></tr>
+  `).join('');
+  document.getElementById('purchasesTbody').innerHTML = purchases.map(p => `
+    <tr><td class="mono">${p.id}</td><td class="muted">${p.date}</td><td><strong>${p.pack}</strong></td><td>${p.asset}</td><td>${p.usd}</td><td><span class="badge ${p.status==='Confirmed'?'badge-teal':p.status==='Pending'?'badge-amber':'badge-muted'}">${p.status}</span></td></tr>
+  `).join('');
+}
 
-      document.getElementById('clientsCountLabel').textContent = filtered.length + ' clients';
-      document.getElementById('nav-client-count').textContent = clients.length;
-      document.getElementById('kpiActive').textContent = clients.filter(c => c.status === 'active').length;
-      document.getElementById('kpiExpiring').textContent = clients.filter(c => c.status === 'expiring').length;
-      document.getElementById('kpiAuto').textContent = clients.filter(c => c.autofill.active).length;
-      document.getElementById('kpiTotalSub').textContent = clients.length + ' total assigned clients';
-      updateBalances();
-    }
+function openDrawer(id) {
+  selectedClientId = id;
+  const c = clients.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('drUsername').textContent = c.user;
+  document.getElementById('drClientSub').textContent = c.name + ' · ' + c.email;
+  document.getElementById('drDaysLeft').textContent = c.days + ' days';
+  document.getElementById('drStatusBadge').innerHTML = statusBadge(c.status, c.paused);
+  document.getElementById('drExpires').textContent = 'Expires ' + c.exp;
+  document.getElementById('deductMaxHint').textContent = 'Max deductible: ' + c.days + ' days';
+  document.getElementById('deductDaysInput').max = c.days;
+  document.getElementById('drAutoToggle').checked = c.auto;
+  document.getElementById('drAutoThreshold').value = c.autoTh;
+  document.getElementById('drAutoAdd').value = c.autoAdd;
+  document.getElementById('drPauseBtn').textContent = c.paused ? 'Resume Client' : 'Pause Client';
+  document.getElementById('drHistoryList').innerHTML = c.hist.map(h => '<div class="card" style="padding:8px 10px;">' + h + '</div>').join('');
+  document.getElementById('clientDrawerOverlay').classList.add('open');
+}
+function closeDrawer() { document.getElementById('clientDrawerOverlay').classList.remove('open'); }
+function setAddDays(n) { document.getElementById('addDaysInput').value = n; }
 
-    function renderHistory() {
-      document.getElementById('activityTbody').innerHTML = activity.map(a => `
-        <tr>
-          <td class="muted">${a.date}</td>
-          <td><strong>${a.type}</strong></td>
-          <td>${a.target}</td>
-          <td style="font-weight:600;color:${a.days.startsWith('+') ? 'var(--teal)' : 'var(--fg)'};">${a.days} days</td>
-          <td>${a.balanceAfter.toLocaleString()} days</td>
-        </tr>
-      `).join('');
+function applyAddDays() {
+  const c = clients.find(x => x.id === selectedClientId);
+  const n = parseInt(document.getElementById('addDaysInput').value, 10) || 0;
+  if (!c || n <= 0 || n > stockBalance) return showToast('Enter a valid day amount within your stock.');
+  stockBalance -= n;
+  c.days += n;
+  c.status = calcStatus(c.days);
+  c.hist.unshift('2026-12-21 · +' + n + 'd (Manual)');
+  activityLog.unshift({ date: '2026-12-21', action: 'Add Days', client: c.user, delta: '+' + n + 'd', after: stockBalance.toLocaleString() });
+  renderClients(); renderHistory(); openDrawer(c.id);
+  showToast('Added +' + n + ' days to ' + c.user);
+}
 
-      const pRows = purchases.map(p => `
-        <tr>
-          <td class="muted">${p.date}</td>
-          <td class="mono" style="font-size:12.5px;">${p.tx}</td>
-          <td><strong>${p.days} days</strong></td>
-          <td>${p.amount}</td>
-          <td><span class="badge ${p.status === 'Approved' ? 'badge-teal' : 'badge-amber'}">${p.status}</span></td>
-        </tr>
-      `).join('');
-      document.getElementById('purchasesTbody').innerHTML = pRows;
-      document.getElementById('buyRecentTbody').innerHTML = pRows;
-    }
+function applyDeductDays() {
+  const c = clients.find(x => x.id === selectedClientId);
+  const n = parseInt(document.getElementById('deductDaysInput').value, 10) || 0;
+  if (!c || n <= 0 || n > c.days) return showToast('Deduct amount must be between 1 and ' + (c ? c.days : 0) + ' days.');
+  c.days -= n;
+  stockBalance += n;
+  c.status = calcStatus(c.days);
+  c.hist.unshift('2026-12-21 · -' + n + 'd (Returned to stock)');
+  activityLog.unshift({ date: '2026-12-21', action: 'Deduct Days', client: c.user, delta: '-' + n + 'd', after: stockBalance.toLocaleString() });
+  renderClients(); renderHistory(); openDrawer(c.id);
+  showToast('Deducted ' + n + ' days back to reseller stock.');
+}
 
-    function switchPanel(name) {
-      const titles = { clients: 'Clients', buy: 'Buy Days (Crypto)', history: 'History', automations: 'Automations', support: 'Support & Brand Settings' };
-      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
-      document.querySelectorAll('.side-btn, .mobile-nav .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.panel === name));
-      document.getElementById('pageTitle').textContent = titles[name] || 'Clients';
-    }
+function saveAutoRule() {
+  const c = clients.find(x => x.id === selectedClientId);
+  if (!c) return;
+  c.auto = document.getElementById('drAutoToggle').checked;
+  c.autoTh = parseInt(document.getElementById('drAutoThreshold').value, 10) || 3;
+  c.autoAdd = parseInt(document.getElementById('drAutoAdd').value, 10) || 30;
+  renderClients();
+  showToast('Auto-fill rule saved for ' + c.user);
+}
 
-    function switchHistoryTab(tab) {
-      document.getElementById('hist-activity').style.display = tab === 'activity' ? 'block' : 'none';
-      document.getElementById('hist-purchases').style.display = tab === 'purchases' ? 'block' : 'none';
-      document.getElementById('htab-activity').classList.toggle('active', tab === 'activity');
-      document.getElementById('htab-purchases').classList.toggle('active', tab === 'purchases');
-    }
+function togglePauseClient() {
+  const c = clients.find(x => x.id === selectedClientId);
+  if (!c) return;
+  c.paused = !c.paused;
+  renderClients(); openDrawer(c.id);
+  showToast(c.user + (c.paused ? ' paused.' : ' resumed.'));
+}
 
-    function setStatusFilter(st) {
-      statusFilter = st;
-      document.querySelectorAll('#statusPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.status === st));
-      renderClients();
-    }
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    function clearFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('expFrom').value = '';
-      document.getElementById('expTo').value = '';
-      setStatusFilter('all');
-    }
+document.getElementById('resellerRegClientForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = parseInt(document.getElementById('rcDays').value, 10) || 0;
+  if (d > stockBalance) return showToast('Not enough days stock.');
+  stockBalance -= d;
+  const u = document.getElementById('rcUser').value.trim();
+  clients.unshift({
+    id: Date.now(), user: u,
+    name: document.getElementById('rcFirst').value.trim() + ' ' + document.getElementById('rcLast').value.trim(),
+    email: document.getElementById('rcEmail').value.trim(),
+    reg: '2026-12-21', days: d, status: calcStatus(d), exp: '2027-01-20',
+    auto: false, autoTh: 3, autoAdd: 30, paused: false,
+    hist: ['2026-12-21 · +' + d + 'd (Initial)']
+  });
+  activityLog.unshift({ date: '2026-12-21', action: 'Register Client', client: u, delta: '+' + d + 'd', after: stockBalance.toLocaleString() });
+  closeModal('registerModal');
+  e.target.reset();
+  renderClients(); renderHistory();
+  showToast('Registered client ' + u + ' with ' + d + ' days.');
+});
 
-    function openDrawer(idx, tab) {
-      selectedClientIdx = idx;
-      const c = clients[idx];
-      document.getElementById('d-username').textContent = c.username;
-      document.getElementById('d-meta').textContent = c.name + ' · ' + c.email;
-      document.getElementById('d-daysLeft').textContent = c.daysLeft + ' days';
-      document.getElementById('d-statusBadge').innerHTML = statusBadge(c.status);
-      document.getElementById('d-expires').textContent = c.expires === '—' ? 'No active expiry' : 'Expires ' + c.expires;
-      document.getElementById('deductDesc').textContent = "Remove days from this client's subscription and return them to your balance. Up to " + c.daysLeft + " days can be deducted.";
-      document.getElementById('deductDaysInput').max = c.daysLeft;
-      document.getElementById('deductDaysInput').value = Math.min(7, c.daysLeft);
-      document.getElementById('afActive').checked = c.autofill.active;
-      document.getElementById('afThreshold').value = c.autofill.threshold;
-      document.getElementById('afAddDays').value = c.autofill.addDays;
-      switchDrawerTab(tab || 'add');
-      document.getElementById('clientDrawerOverlay').classList.add('open');
-    }
-
-    function closeDrawer() {
-      document.getElementById('clientDrawerOverlay').classList.remove('open');
-    }
-
-    function switchDrawerTab(tab) {
-      ['add', 'deduct', 'autofill'].forEach(t => {
-        document.getElementById('dpanel-' + t).style.display = t === tab ? 'flex' : 'none';
-      });
-      document.querySelectorAll('.dtab').forEach(b => b.classList.toggle('active', b.dataset.dtab === tab));
-    }
-
-    function setAddDays(n) {
-      document.getElementById('addDaysInput').value = n;
-      document.querySelectorAll('.qday').forEach(b => b.classList.toggle('active', b.textContent === '+' + n + 'd'));
-    }
-
-    function confirmAddDays() {
-      const n = parseInt(document.getElementById('addDaysInput').value, 10);
-      if (!n || n <= 0 || n > balance) return toast('Invalid number of days.');
-      const c = clients[selectedClientIdx];
-      balance -= n;
-      c.daysLeft += n;
-      c.status = c.daysLeft <= 7 ? 'expiring' : 'active';
-      activity.unshift({ date: '2026-12-21 14:30', type: 'Manual add', target: c.username, days: '-' + n, balanceAfter: balance });
-      renderClients();
-      renderHistory();
-      closeDrawer();
-      toast('Days added to ' + c.username + '.');
-    }
-
-    function confirmDeductDays() {
-      const c = clients[selectedClientIdx];
-      const n = parseInt(document.getElementById('deductDaysInput').value, 10);
-      if (!n || n <= 0 || n > c.daysLeft) return toast("You can't deduct that many days from this client.");
-      c.daysLeft -= n;
-      balance += n;
-      c.status = c.daysLeft === 0 ? 'expired' : (c.daysLeft <= 7 ? 'expiring' : 'active');
-      activity.unshift({ date: '2026-12-21 14:31', type: 'Deducted from client', target: c.username, days: '+' + n, balanceAfter: balance });
-      renderClients();
-      renderHistory();
-      closeDrawer();
-      toast(n + ' days deducted from ' + c.username + ' and returned to your balance.');
-    }
-
-    function saveAutofillRule() {
-      const c = clients[selectedClientIdx];
-      c.autofill = {
-        active: document.getElementById('afActive').checked,
-        threshold: parseInt(document.getElementById('afThreshold').value, 10) || 5,
-        addDays: parseInt(document.getElementById('afAddDays').value, 10) || 30,
-      };
-      renderClients();
-      closeDrawer();
-      toast('Auto-fill rule saved.');
-    }
-
-    let selectedTier = { days: 1500, rate: 0.19, disc: 14 };
-    function selectTier(el) {
-      document.querySelectorAll('.tier-card').forEach(t => t.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedTier = { days: +el.dataset.days, rate: +el.dataset.rate, disc: +el.dataset.disc };
-      document.getElementById('sumDays').textContent = selectedTier.days.toLocaleString() + ' days';
-      document.getElementById('sumRate').textContent = '$' + selectedTier.rate.toFixed(2) + ' / day';
-      document.getElementById('sumDisc').textContent = selectedTier.disc + '% off';
-      document.getElementById('sumTotal').textContent = '$' + (selectedTier.days * selectedTier.rate).toFixed(2);
-    }
-
-    function buyWithCrypto() {
-      const coin = document.getElementById('cryptoCoin').value;
-      const total = '$' + (selectedTier.days * selectedTier.rate).toFixed(2);
-      purchases.unshift({ date: '2026-12-21 14:35', tx: 'TX-' + Math.floor(10000 + Math.random() * 89999) + '-' + coin.split(' ')[0], days: selectedTier.days.toLocaleString(), amount: total, status: 'Awaiting payment' });
-      renderHistory();
-      toast('Purchase created (' + coin + '). Redirecting to checkout…');
-    }
-
-    function openRegisterModal() {
-      document.getElementById('regClientForm').style.display = 'flex';
-      document.getElementById('regClientSuccess').style.display = 'none';
-      document.getElementById('registerModal').classList.add('open');
-    }
-    function closeRegisterModal() {
-      document.getElementById('registerModal').classList.remove('open');
-    }
-
-    document.getElementById('regClientForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const first = document.getElementById('rc-first').value.trim();
-      const last = document.getElementById('rc-last').value.trim();
-      const user = document.getElementById('rc-user').value.trim();
-      const email = document.getElementById('rc-email').value.trim();
-      const assign = parseInt(document.getElementById('rc-days').value, 10) || 0;
-      if (assign > balance) return toast('Insufficient days balance.');
-      balance -= assign;
-      clients.unshift({
-        username: user,
-        name: first + ' ' + last,
-        email,
-        registered: '2026-12-21',
-        daysLeft: assign,
-        expires: assign > 0 ? '2027-01-20' : '—',
-        status: assign > 0 ? 'active' : 'initial',
-        autofill: { active: false, threshold: 5, addDays: 30 },
-      });
-      if (assign > 0) activity.unshift({ date: '2026-12-21 14:36', type: 'Manual add', target: user, days: '-' + assign, balanceAfter: balance });
-      renderClients();
-      renderHistory();
-      document.getElementById('regClientForm').style.display = 'none';
-      document.getElementById('regClientSuccess').style.display = 'flex';
-      document.getElementById('regSuccessDetails').textContent = 'Portal: https://cordless.show/login\nUsername: ' + user + '\nEmail: ' + email + '\nAssigned: ' + assign + ' days';
-      toast('Client registered.');
-    });
-
+document.querySelectorAll('#statusPills .pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('#statusPills .pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    activeFilter = p.dataset.filter;
     renderClients();
-    renderHistory();
-  </script>
+  });
+});
+['searchInput','expFrom','expTo','sortSelect'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderClients);
+});
+document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('expFrom').value = '';
+  document.getElementById('expTo').value = '';
+  activeFilter = 'all';
+  document.querySelectorAll('#statusPills .pill').forEach((x,i) => x.classList.toggle('active', i===0));
+  renderClients();
+});
+
+document.querySelectorAll('.tier-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedPack = { days: Number(card.dataset.days), usd: Number(card.dataset.usd) };
+    document.getElementById('selectedPackSummary').textContent = selectedPack.days.toLocaleString() + ' days · $' + selectedPack.usd.toLocaleString() + ' USDT';
+  });
+});
+
+document.getElementById('createInvoiceBtn').addEventListener('click', () => {
+  const coin = document.getElementById('cryptoCoin').value;
+  const invId = 'INV-' + Math.floor(9100 + Math.random() * 800);
+  purchases.unshift({ id: invId, date: '2026-12-21', pack: selectedPack.days.toLocaleString() + ' days', asset: coin, usd: '$' + selectedPack.usd.toLocaleString() + ' (Sample)', status: 'Pending' });
+  renderHistory();
+  showToast('Crypto invoice ' + invId + ' created (' + coin + ').');
+});
+
+document.querySelectorAll('[data-hist]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-hist]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('hist-activity').style.display = btn.dataset.hist === 'activity' ? 'block' : 'none';
+    document.getElementById('hist-purchases').style.display = btn.dataset.hist === 'purchases' ? 'block' : 'none';
+  });
+});
+
+document.getElementById('settingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = document.getElementById('setBrandName').value.trim();
+  const em = document.getElementById('setBillingEmail').value.trim();
+  document.getElementById('sideResellerName').textContent = n;
+  document.getElementById('previewBillingBanner').textContent = n + ' · ' + em;
+  showToast('Reseller billing support settings saved.');
+});
+
+renderClients();
+renderHistory();
+</script>
 </body>
 </html>

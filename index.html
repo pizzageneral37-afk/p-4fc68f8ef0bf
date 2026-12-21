@@ -1,466 +1,303 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Cordless Show — Wholesale Streaming Platform for Resellers</title>
-  <link rel="icon" href="img/icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    .site-nav {
-      border-bottom: 1px solid var(--line);
-      background: rgba(7, 11, 17, 0.92);
-      backdrop-filter: blur(10px);
-    }
-    .site-nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 16px 0;
-    }
-    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--mut); }
-    .nav-links a:hover { color: var(--fg); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-
-    .hero {
-      padding: 72px 0 84px;
-      background: radial-gradient(circle at 80% 10%, rgba(25, 230, 193, 0.08), transparent 46%), var(--ob);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .hero h1 { font-size: clamp(38px, 4.8vw, 60px); line-height: 1.03; margin-bottom: 20px; }
-    .hero-sub { font-size: 17px; color: var(--mut); max-width: 520px; margin-bottom: 28px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-    .hero-note { font-size: 13px; color: var(--mut); display: flex; align-items: center; gap: 8px; }
-    .hero-note a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
-
-    .ui-preview {
-      background: var(--mid);
-      border: 1px solid var(--line2);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-    }
-    .ui-preview-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
-    }
-    .ui-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-    .ui-kpi { background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-    .ui-kpi .lbl { font-size: 11.5px; color: var(--mut); }
-    .ui-kpi .val { font-family: var(--disp); font-size: 22px; font-weight: 700; margin-top: 2px; }
-    .ui-rows { display: flex; flex-direction: column; gap: 8px; }
-    .ui-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--ob);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-    .ui-row-actions { display: flex; gap: 6px; }
-    .chip-act {
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: rgba(25, 230, 193, 0.14);
-      color: var(--teal);
-    }
-    .chip-ded {
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: rgba(255, 92, 117, 0.14);
-      color: var(--red);
-    }
-
-    .section { padding: 84px 0; }
-    .sec-head { max-width: 640px; margin-bottom: 44px; }
-    .sec-head h2 { font-size: clamp(30px, 3.6vw, 44px); margin-bottom: 14px; }
-    .sec-head p { font-size: 16.5px; }
-
-    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--iline);
-      border-radius: 16px;
-      padding: 22px;
-    }
-    .step-num {
-      font-family: var(--disp);
-      font-size: 13px;
-      font-weight: 700;
-      color: #0B7C67;
-      margin-bottom: 12px;
-    }
-    .step-card h3 { font-size: 19px; margin-bottom: 8px; color: var(--ink); }
-    .step-card p { font-size: 14px; color: var(--imut); }
-
-    .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .cap-card {
-      background: var(--mid);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 26px;
-    }
-    .cap-card h3 { font-size: 21px; margin-bottom: 10px; }
-    .cap-card p { color: var(--mut); font-size: 14.5px; }
-
-    .support-split-banner {
-      margin-top: 24px;
-      background: var(--raise);
-      border: 1px solid rgba(25, 230, 193, 0.28);
-      border-radius: 18px;
-      padding: 24px 26px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .split-col h4 { font-size: 17px; margin-bottom: 6px; }
-    .split-col p { font-size: 14px; color: var(--mut); }
-
-    .device-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .device-card {
-      background: var(--white);
-      border: 1px solid var(--iline);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .device-card h3 { font-size: 17px; color: var(--ink); }
-    .device-card p { font-size: 13.5px; color: var(--imut); }
-
-    .faq-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .faq-item {
-      background: var(--mid);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .faq-item h3 { font-size: 16.5px; margin-bottom: 8px; }
-    .faq-item p { font-size: 14px; color: var(--mut); }
-
-    .cta-band {
-      background: var(--mid);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 68px 0;
-      text-align: center;
-    }
-    .cta-band h2 { font-size: clamp(28px, 3.4vw, 42px); margin-bottom: 14px; }
-    .cta-band p { color: var(--mut); max-width: 540px; margin: 0 auto 24px; font-size: 16px; }
-    .cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-
-    footer { padding: 36px 0; font-size: 13.5px; color: var(--mut); }
-    .foot-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .foot-links a:hover { color: var(--fg); }
-
-    @media (max-width: 960px) {
-      .hero-grid, .cap-grid, .support-split-banner, .faq-list { grid-template-columns: 1fr; }
-      .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .device-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-    }
-    @media (max-width: 560px) {
-      .steps-grid, .device-grid, .ui-kpis { grid-template-columns: 1fr; }
-      .site-nav-inner { flex-wrap: wrap; }
-      .hero { padding: 44px 0 56px; }
-      .section { padding: 56px 0; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cordless Show — Live TV, Sports, Movies & Series | Authorized Reseller Network</title>
+<meta name="description" content="Watch live TV, sports, movies, and series on any screen with credentials from your authorized Cordless Show reseller — or apply to become a reseller.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="preview-bar">
-    <div class="preview-bar-inner">
-      <div class="preview-tag"><span class="dot"></span>Cordless Show v10 Preview (Jayson-Aligned)</div>
-      <div class="preview-links">
-        <a href="index.html" class="active">1. Marketing (Resellers)</a>
-        <a href="auth.html#reseller">2. Reseller Apply</a>
-        <a href="auth.html#register">3. Client Register</a>
-        <a href="reseller.html">4. Reseller Portal</a>
-        <a href="client.html">5. Client Portal</a>
-      </div>
+<div class="preview-bar" role="region" aria-label="Prototype surface switcher">
+  <div class="preview-bar-inner">
+    <span class="preview-tag"><span class="dot"></span>Cordless Show · v11 Dark Cinematic Prototype</span>
+    <nav class="preview-links">
+      <a href="index.html" class="active">1. Homepage</a>
+      <a href="auth.html#login" class="">2. Client Sign In</a>
+      <a href="auth.html#register" class="">3. Invite Register</a>
+      <a href="auth.html#reseller" class="">4. Become a Reseller</a>
+      <a href="reseller.html" class="">5. Reseller Portal</a>
+      <a href="client.html" class="">6. Client Portal</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Streaming-First Dark Cinematic Hero -->
+<header class="hero-cine">
+  <div class="poster-wall" aria-hidden="true">
+    <div class="poster-rows">
+      <div class="poster-row"><img src="img/t1.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t2.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t3.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t4.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t5.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t6.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t7.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t1.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t2.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t3.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t4.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t5.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t6.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t7.jpg" alt="" loading="lazy" width="290" height="186"></div>
+      <div class="poster-row"><img src="img/t8.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t9.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t10.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t11.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t12.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t13.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t14.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t8.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t9.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t10.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t11.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t12.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t13.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t14.jpg" alt="" loading="lazy" width="290" height="186"></div>
+      <div class="poster-row"><img src="img/t4.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t11.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t2.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t9.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t14.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t6.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t1.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t4.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t11.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t2.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t9.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t14.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t6.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t1.jpg" alt="" loading="lazy" width="290" height="186"></div>
+      <div class="poster-row"><img src="img/t13.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t5.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t10.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t3.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t8.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t12.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t7.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t13.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t5.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t10.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t3.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t8.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t12.jpg" alt="" loading="lazy" width="290" height="186"><img src="img/t7.jpg" alt="" loading="lazy" width="290" height="186"></div>
     </div>
   </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
 
-  <header class="site-nav">
-    <div class="wrap site-nav-inner">
-      <a href="index.html" aria-label="Cordless Show Home">
-        <img src="img/cordless-logo.svg" alt="Cordless Show" height="34">
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#how-it-works">How it works</a>
-        <a href="#platform">Reseller platform</a>
-        <a href="#devices">Supported devices</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <div class="nav-actions">
-        <a href="auth.html#login" class="btn btn-secondary btn-sm">Client Login</a>
-        <a href="auth.html#reseller" class="btn btn-primary btn-sm">Apply as a Reseller</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" class="brand"><img src="img/cordless-logo.svg" alt="Cordless Show"></a>
+    <div class="nav-links">
+      <a href="#streaming">Streaming</a>
+      <a href="#devices">Devices</a>
+      <a href="#how-it-works">How Access Works</a>
+      <a href="#resellers">Become a Reseller</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <a href="auth.html#reseller" class="btn btn-ghost btn-sm">Become a Reseller</a>
+      <a href="auth.html#login" class="btn btn-primary btn-sm">Client Sign In</a>
+    </div>
+  </nav>
+
+  <div class="hero-center">
+    <h1>Live TV, sports, movies and series on every screen.</h1>
+    <p class="hero-sub">One reliable streaming platform built for living rooms, phones, and browsers — backed by 24/7 Cordless technical support and distributed through authorized resellers.</p>
+    <div class="hero-access-note">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block;"></span>
+      <span>Have credentials from your reseller? Sign in to start watching immediately.</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="auth.html#login" class="btn btn-primary btn-lg">Client Sign In</a>
+      <a href="#resellers" class="btn btn-ghost btn-lg">Become a Reseller</a>
+    </div>
+    <div class="hero-strip">
+      <span><i class="pip"></i>Live channels &amp; sports</span>
+      <span><i class="pip"></i>Movies &amp; series on demand</span>
+      <span><i class="pip"></i>TV, mobile &amp; browser ready</span>
+      <span><i class="pip"></i>24/7 Cordless tech support</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Content Showcase -->
+  <section id="streaming" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Everything worth watching, ready in seconds.</h2>
+        <p>Fast channel switching, clean electronic program guides, and an on-demand library updated continuously — plus in-portal title requests when you want something added.</p>
+      </div>
+      <div class="showcase-grid">
+        <article class="tile-card">
+          <img src="img/t1.jpg" alt="Live sports coverage" loading="lazy">
+          <div class="tile-overlay">
+            <h3>Live Sports &amp; Matchdays</h3>
+            <p>High-framerate streams built for big games without cable boxes.</p>
+          </div>
+        </article>
+        <article class="tile-card">
+          <img src="img/t5.jpg" alt="Cinema and movies on demand" loading="lazy">
+          <div class="tile-overlay">
+            <h3>Movies On Demand</h3>
+            <p>Action, drama, comedy, and classics ready whenever you sit down.</p>
+          </div>
+        </article>
+        <article class="tile-card">
+          <img src="img/t9.jpg" alt="Series and full seasons" loading="lazy">
+          <div class="tile-overlay">
+            <h3>Binge-Ready Series</h3>
+            <p>Full seasons organized cleanly across TV apps and browser player.</p>
+          </div>
+        </article>
+        <article class="tile-card">
+          <img src="img/t12.jpg" alt="Live TV channels and news" loading="lazy">
+          <div class="tile-overlay">
+            <h3>Live Channels &amp; News</h3>
+            <p>Entertainment, documentaries, kids, and international channels in one guide.</p>
+          </div>
+        </article>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
+  <!-- Devices -->
+  <section id="devices" class="section section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Watch on the devices you already own.</h2>
+        <p>Every Cordless client account includes guided setup for leading IPTV players, QR quick-connect for mobile, and instant browser playback at <span class="mono" style="color:var(--teal);">watch.cordless.show</span>.</p>
+      </div>
+      <div class="device-grid">
+        <div class="device-card">
+          <div class="d-icon"><img src="img/firetv_white.png" alt="Fire TV"></div>
+          <h3>Fire TV &amp; Stick</h3>
+          <p>Step-by-step setup guides for TIVImate and IPTV Smarters.</p>
+        </div>
+        <div class="device-card">
+          <div class="d-icon"><img src="img/si_android.svg" alt="Android TV and Mobile"></div>
+          <h3>Android TV &amp; Boxes</h3>
+          <p>Native support for TIVImate, Startup Show, and Flex IPTV.</p>
+        </div>
+        <div class="device-card">
+          <div class="d-icon"><img src="img/si_apple.svg" alt="Apple TV, iPhone, iPad"></div>
+          <h3>Apple TV &amp; iOS</h3>
+          <p>Scan your personal QR code to load your lineup in seconds.</p>
+        </div>
+        <div class="device-card">
+          <div class="d-icon"><img src="img/si_kodi.svg" alt="Kodi"></div>
+          <h3>Kodi &amp; VLC</h3>
+          <p>Clean Cordless EPG and playlist links inside your profile.</p>
+        </div>
+        <div class="device-card">
+          <div class="d-icon"><img src="img/wm_Windows_logo_-_2021.svg" alt="Windows and Web Browser"></div>
+          <h3>Web Browser</h3>
+          <p>Watch directly on desktop or laptop with zero installs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How Client Access Works -->
+  <section id="how-it-works" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How client access works.</h2>
+        <p>Cordless Show is distributed exclusively through authorized resellers. Your reseller provides your account credentials and manages your days and renewals.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Get credentials from your reseller</h3>
+          <p>Your authorized reseller creates your account or sends you a private invite link with their reseller code.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Sign in to the Client Portal</h3>
+          <p>Log in with your credentials to check your remaining days, grab your QR codes, or request new titles on our Radar.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Connect your screen &amp; stream</h3>
+          <p>Follow the 2-minute setup guide for TV, mobile, or browser. Need streaming help? Cordless 24/7 tech support is built right in.</p>
+        </div>
+      </div>
+      <div style="margin-top:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <a href="auth.html#login" class="btn btn-primary">Client Sign In</a>
+        <a href="auth.html#register" class="btn btn-ghost">Have a Reseller Invite Code? Register</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Become a Reseller Section (Zero public retail prices or calculators) -->
+  <section id="resellers" class="section section-alt">
+    <div class="wrap">
+      <div class="reseller-band">
         <div>
-          <span class="badge badge-teal" style="margin-bottom:18px;">Wholesale Reseller Program</span>
-          <h1>Run your own streaming business on Cordless.</h1>
-          <p class="hero-sub">
-            One reseller portal to hold wholesale day inventory, add or deduct client days in seconds, and automate renewals — while Cordless handles 24/7 streaming and technical support for your viewers.
-          </p>
-          <div class="hero-ctas">
-            <a href="auth.html#reseller" class="btn btn-primary">Apply as a Reseller</a>
-            <a href="auth.html#login" class="btn btn-secondary">Sign In to Portal</a>
-          </div>
-          <p class="hero-note">
-            Invited by a reseller? <a href="auth.html#register">Register with your reseller code</a>
-          </p>
-        </div>
+          <span class="badge badge-teal" style="margin-bottom:14px;">Authorized Reseller Network</span>
+          <h2 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:12px;">Build your own streaming business on Cordless.</h2>
+          <p class="muted" style="font-size:15.5px;">Stock wholesale days in bulk with crypto, manage every client from one fast dark dashboard, and let Cordless handle 24/7 streaming and technical support while you own your client relationships.</p>
 
-        <div class="ui-preview" aria-label="Reseller Portal Preview">
-          <div class="ui-preview-top">
-            <div>
-              <div style="font-weight:700;font-size:14px;">Reseller Clients</div>
-              <div class="muted" style="font-size:12px;">Live inventory &amp; client actions</div>
+          <div class="reseller-points">
+            <div class="reseller-point">
+              <strong>Add, Deduct &amp; Auto-Fill Days</strong>
+              <span>Top up clients in one click, reclaim unused days, or set automatic low-day refills.</span>
             </div>
-            <span class="badge badge-teal">Portal Active</span>
-          </div>
-          <div class="ui-kpis">
-            <div class="ui-kpi"><div class="lbl">Days Balance</div><div class="val">4,280</div></div>
-            <div class="ui-kpi"><div class="lbl">Active Clients</div><div class="val">64</div></div>
-            <div class="ui-kpi"><div class="lbl">Auto-fill ON</div><div class="val">41</div></div>
-          </div>
-          <div class="ui-rows">
-            <div class="ui-row">
-              <div>
-                <div style="font-weight:600;">newclac</div>
-                <div class="muted" style="font-size:12px;">18 days left · Auto-fill: ≤ 5d, +30d</div>
-              </div>
-              <div class="ui-row-actions">
-                <span class="chip-act">+ Add days</span>
-                <span class="chip-ded">Deduct</span>
-              </div>
+            <div class="reseller-point">
+              <strong>Private Invite Link &amp; Code</strong>
+              <span>Register clients directly or share your unique referral URL for instant attribution.</span>
             </div>
-            <div class="ui-row">
-              <div>
-                <div style="font-weight:600;">marco_tv</div>
-                <div class="muted" style="font-size:12px;">3 days left · Expiring soon</div>
-              </div>
-              <div class="ui-row-actions">
-                <span class="chip-act">+ Add days</span>
-                <span class="chip-ded">Deduct</span>
-              </div>
+            <div class="reseller-point">
+              <strong>Clean Support Split</strong>
+              <span>Cordless chat &amp; bot handle technical support; your billing email handles renewals.</span>
             </div>
-            <div class="ui-row">
-              <div>
-                <div style="font-weight:600;">sarah_stream</div>
-                <div class="muted" style="font-size:12px;">86 days left · Active</div>
-              </div>
-              <div class="ui-row-actions">
-                <span class="chip-act">+ Add days</span>
-                <span class="chip-ded">Deduct</span>
-              </div>
+            <div class="reseller-point">
+              <strong>Crypto Bulk Top-Ups</strong>
+              <span>Private wholesale day packs unlocked inside your approved Reseller Portal.</span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="how-it-works" class="section light">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>From application to live clients in four steps</h2>
-          <p class="muted">Cordless is built exclusively for approved resellers and suppliers. End viewers join only through a reseller's invite link or code.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">01 · Apply</div>
-            <h3>Submit reseller application</h3>
-            <p>Share your business details, contact handle, and the billing support email your clients will see.</p>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <a href="auth.html#reseller" class="btn btn-primary btn-lg">Apply as a Reseller</a>
+            <a href="reseller.html" class="btn btn-ghost btn-lg">Preview Reseller Portal</a>
           </div>
-          <div class="step-card">
-            <div class="step-num">02 · Approval</div>
-            <h3>CRM review &amp; activation</h3>
-            <p>Our partner team logs your application in CRM, verifies your account, and activates reseller access.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">03 · Inventory</div>
-            <h3>Buy wholesale days</h3>
-            <p>Once approved, purchase day inventory with crypto directly inside your private reseller portal.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">04 · Scale</div>
-            <h3>Invite &amp; manage clients</h3>
-            <p>Register clients directly or share your referral link. Add days, deduct unused days, and turn on auto-fill.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="platform" class="section">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Everything your team needs to manage client days</h2>
-          <p class="muted">No spreadsheets, no manual password chasing, and no public pricing pages exposing your margins.</p>
-        </div>
-        <div class="cap-grid">
-          <div class="cap-card">
-            <h3>Add &amp; deduct days on demand</h3>
-            <p>Top up any client by 7, 30, 90, or 365 days in one click — or deduct unused days back into your reseller balance if a customer changes plans.</p>
-          </div>
-          <div class="cap-card">
-            <h3>Per-client auto-fill rules</h3>
-            <p>Set automatic top-up rules per account (for example: when ≤ 5 days remain, add 30 days) so VIP subscribers never hit a dark screen.</p>
-          </div>
-          <div class="cap-card">
-            <h3>Direct registration + referral link</h3>
-            <p>Create client accounts directly from your portal with optional starting days, or send your unique reseller code and registration link.</p>
-          </div>
-          <div class="cap-card">
-            <h3>Full activity &amp; purchase ledger</h3>
-            <p>Track every day purchased, manually added, auto-refilled, or deducted back to balance with running balance-after history.</p>
-          </div>
+          <p class="muted" style="font-size:12.5px;margin-top:12px;">All reseller applications are reviewed by our partner team before portal activation.</p>
         </div>
 
-        <div class="support-split-banner">
-          <div class="split-col">
-            <span class="badge badge-teal" style="margin-bottom:10px;">Streaming &amp; Technical Support</span>
-            <h4>Handled 24/7 by Cordless</h4>
-            <p>Your clients get built-in Cordless support chat, guided troubleshooting, and step-by-step device tutorials inside their portal — no reseller inbox to staff.</p>
+        <div class="mini-dash" aria-label="Reseller portal preview">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <strong style="font-family:var(--disp);font-size:15px;">Reseller Business Dashboard</strong>
+            <span class="badge badge-teal">Live Controls</span>
           </div>
-          <div class="split-col">
-            <span class="badge badge-blue" style="margin-bottom:10px;">Billing &amp; Renewals</span>
-            <h4>Routed straight to your email</h4>
-            <p>Clients see "Managed by your reseller" on their Subscriptions page along with your chosen billing support email. You own the customer relationship and pricing.</p>
+          <div class="mini-kpis">
+            <div class="mini-kpi"><small>Days Stock</small><strong>4,280</strong></div>
+            <div class="mini-kpi"><small>Active Clients</small><strong>148</strong></div>
+            <div class="mini-kpi"><small>Runway</small><strong style="color:var(--teal);">~29d</strong></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="devices" class="section light">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Ready for every screen your clients watch on</h2>
-          <p class="muted">Every end-customer portal includes guided setup tutorials, QR codes, and masked playlist credentials.</p>
-        </div>
-        <div class="device-grid">
-          <div class="device-card">
-            <h3>FireStick &amp; Android TV</h3>
-            <p>Dedicated TIVImate, IPTV Smarters, and FireStick walkthroughs right inside the client portal.</p>
+          <div class="mini-row">
+            <div><strong style="display:block;">marcus_tv</strong><span class="muted" style="font-size:12px;">42 days left · Auto-fill ON</span></div>
+            <div style="display:flex;gap:6px;"><span class="badge badge-teal">+Days</span><span class="badge badge-muted">-Days</span></div>
           </div>
-          <div class="device-card">
-            <h3>iOS &amp; Android Mobile</h3>
-            <p>Instant Startup Show app download QR and M3U QR pairing for fast phone and tablet setup.</p>
+          <div class="mini-row">
+            <div><strong style="display:block;">elena_stream</strong><span class="muted" style="font-size:12px;">4 days left · Expiring soon</span></div>
+            <span class="badge badge-amber">Expiring</span>
           </div>
-          <div class="device-card">
-            <h3>Web Browser Player</h3>
-            <p>Watch directly in Chrome, Safari, or Edge via the Cordless browser player with protected login.</p>
-          </div>
-          <div class="device-card">
-            <h3>Flex IPTV &amp; Smart TVs</h3>
-            <p>Step-by-step Flex IPTV playlist and Cordless EPG guide for Samsung, LG, and Apple TV.</p>
-          </div>
-          <div class="device-card">
-            <h3>Kodi &amp; VLC Desktop</h3>
-            <p>Clean playlist configuration steps for Windows, macOS, and media center setups.</p>
-          </div>
-          <div class="device-card">
-            <h3>Device Management</h3>
-            <p>Clients can view connected screens and remove up to 2 devices per week right from their profile.</p>
+          <div class="mini-row">
+            <div><strong style="display:block;">Invite Link Ready</strong><span class="mono muted" style="font-size:11.5px;">cordless.show/register?ref=CORD-8841</span></div>
+            <span class="badge badge-blue">Copy</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="faq" class="section">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Reseller program FAQ</h2>
-          <p class="muted">Clear answers on approval, wholesale day inventory, and how client accounts work.</p>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <h3>Why aren't wholesale rates listed publicly?</h3>
-            <p>Cordless protects reseller margins. Wholesale day pricing and volume discounts are available strictly inside approved reseller portals.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How does reseller approval work?</h3>
-            <p>Submit the reseller application form. Our team logs your request in CRM, reviews your profile, and activates your reseller portal — no SMS OTP friction.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Can private viewers sign up without a reseller?</h3>
-            <p>No. End-customer registration requires a valid reseller code or invite link so every viewer's subscription stays linked to their reseller.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Who handles customer support?</h3>
-            <p>Support is cleanly split: Cordless handles all streaming, app setup, and technical questions via live chat and bot, while your support email handles billing and renewals.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How do I buy days for my clients?</h3>
-            <p>Inside your approved reseller portal, select a day package and pay with crypto. Purchased days credit straight to your balance for instant assignment.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Can I recover unused days from a client?</h3>
-            <p>Yes. Use the Deduct Days action on any assigned client to return remaining days to your reseller balance.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-band">
-      <div class="wrap">
-        <h2>Ready to launch your reseller portal?</h2>
-        <p>Apply in two minutes. Once approved by our partner team, you can fund your balance and onboard clients immediately.</p>
-        <div class="cta-actions">
-          <a href="auth.html#reseller" class="btn btn-primary">Apply as a Reseller</a>
-          <a href="auth.html#register" class="btn btn-secondary">Register with a Reseller Code</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot-inner">
-      <div style="display:flex;align-items:center;gap:14px;">
-        <img src="img/cordless-logo.svg" alt="Cordless Show" height="24">
-        <span>© 2026 Cordless Show. All rights reserved.</span>
-      </div>
-      <div class="foot-links">
-        <a href="auth.html#reseller">Reseller Program</a>
-        <a href="auth.html#register">Client Registration</a>
-        <a href="auth.html#login">Portal Login</a>
-        <a href="mailto:support@cordless.show">support@cordless.show</a>
       </div>
     </div>
-  </footer>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Common questions.</h2>
+        <p>Clear answers for viewers signing in and partners applying to join the reseller network.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">How do I get a Cordless Show client login?<span>−</span></button>
+          <div class="faq-a">Final clients receive their username and password (or a private invite registration link with a reseller code) directly from their authorized Cordless Show reseller. Once you have credentials, use Client Sign In at the top of this page.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Who helps me if a stream buffers or I need help setting up my TV app?<span>+</span></button>
+          <div class="faq-a">Cordless Show provides 24/7 technical support chat and an interactive setup bot inside the Client Portal for app installation, device setup, and playback troubleshooting. For renewals or billing questions, contact your reseller's billing email shown on your Subscriptions page.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">How do I become an authorized Cordless Show reseller?<span>+</span></button>
+          <div class="faq-a">Click "Become a Reseller" to submit your partner application with your contact details and client billing support email. Our partner team reviews applications and activates approved reseller portals with wholesale day packs and client management tools.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Why aren't prices listed on the homepage?<span>+</span></button>
+          <div class="faq-a">Each authorized reseller sets and manages their own client billing independently. Wholesale day rates are private and visible only inside an approved Reseller Portal.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <img src="img/cordless-logo.svg" alt="Cordless Show" style="height:26px;width:auto;">
+      <span>© 2026 Cordless Show. Technical support: <a href="mailto:support@cordless.show" style="color:var(--teal);">support@cordless.show</a></span>
+    </div>
+    <div class="footer-links">
+      <a href="auth.html#login">Client Sign In</a>
+      <a href="auth.html#register">Invite Register</a>
+      <a href="auth.html#reseller">Become a Reseller</a>
+      <a href="reseller.html">Reseller Portal</a>
+      <a href="client.html">Client Portal</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const open = item.classList.toggle('open');
+    btn.querySelector('span').textContent = open ? '−' : '+';
+  });
+});
+</script>
 </body>
 </html>
