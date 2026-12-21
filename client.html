@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cordless Show — Client Portal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Portal — Cordless Show</title>
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
 .c-panel { display: none; }
@@ -21,40 +21,34 @@
 .q-tile {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  padding: 20px;
-  text-align: left;
-  transition: border-color 0.15s, transform 0.12s;
+  border-radius: var(--r-lg);
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s;
 }
 .q-tile:hover { border-color: var(--teal-bdr); transform: translateY(-2px); }
-.q-tile h3 { font-size: 16px; }
-.q-tile p { font-size: 13px; color: var(--mut); }
+.q-tile h3 { font-size: 16.5px; }
+.q-tile p { color: var(--mut); font-size: 13px; }
 .watch-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .qr-box {
-  width: 112px;
-  height: 112px;
+  width: 120px;
+  height: 120px;
   border-radius: 10px;
-  background: #EEF2F7;
-  padding: 8px;
+  background: #fff;
+  padding: 9px;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 2px;
 }
 .qr-box span { background: #070B11; border-radius: 1px; }
-.qr-box span.w { background: transparent; }
-.guides-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 16px;
-}
+.qr-box span.w { background: #fff; }
 .cred-row {
   display: flex;
   align-items: center;
@@ -74,7 +68,7 @@
 }
 @media (max-width: 1040px) {
   .quick-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .watch-grid, .guides-grid, .support-split { grid-template-columns: 1fr; }
+  .watch-grid, .support-split { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .quick-tiles { grid-template-columns: 1fr; }
@@ -84,13 +78,13 @@
 <body>
 <div class="preview-bar" role="region" aria-label="Prototype surface switcher">
   <div class="preview-bar-inner">
-    <span class="preview-tag"><span class="dot"></span>Cordless Show · v11 Dark Cinematic Prototype</span>
+    <span class="preview-tag"><span class="dot"></span>Cordless Show · v12 Flagship Prototype</span>
     <nav class="preview-links">
-      <a href="index.html" class="">1. Homepage</a>
-      <a href="auth.html#login" class="">2. Client Sign In</a>
-      <a href="auth.html#register" class="">3. Invite Register</a>
-      <a href="auth.html#reseller" class="">4. Become a Reseller</a>
-      <a href="reseller.html" class="">5. Reseller Portal</a>
+      <a href="index.html">1. Homepage</a>
+      <a href="auth.html#login">2. Client Sign In</a>
+      <a href="auth.html#register">3. Invite Register</a>
+      <a href="auth.html#reseller">4. Become a Reseller</a>
+      <a href="reseller.html">5. Reseller Portal</a>
       <a href="client.html" class="active">6. Client Portal</a>
     </nav>
   </div>
@@ -143,19 +137,71 @@
         <div class="muted" style="font-size:12.5px;">Managed by reseller <strong style="color:var(--fg);">Apex Streams</strong> · Cordless 24/7 tech support active</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="badge badge-teal" style="padding:7px 12px;font-size:13px;">Active · 42 days left (Expires Feb 1, 2027)</span>
-        <button class="btn btn-primary btn-sm" type="button" onclick="switchClientPanel('watch')">Start Watching</button>
+        <span class="badge badge-teal" style="padding:7px 12px;font-size:13px;">Active · 24 days left (Expires Jan 14, 2027)</span>
+        <button class="btn btn-primary btn-sm" type="button" onclick="switchClientPanel('watch')">▶ Watch Now</button>
       </div>
     </header>
 
     <main class="app-content">
-      <!-- 1. DASHBOARD -->
+      <!-- 1. DASHBOARD — TRUE STREAMING HOME -->
       <section id="cpanel-dash" class="c-panel active">
+
+        <!-- WATCH NOW HERO BANNER + LIVE SUBSCRIPTION COUNTDOWN RING -->
+        <div class="stream-hero">
+          <div class="stream-hero-bg" aria-hidden="true">
+            <img src="img/t2.jpg" alt="">
+            <img src="img/t7.jpg" alt="">
+            <img src="img/t11.jpg" alt="">
+          </div>
+          <div class="stream-hero-shade" aria-hidden="true"></div>
+
+          <div>
+            <span class="badge badge-teal" style="margin-bottom:10px;">Active · 4K Multi-Screen Ready</span>
+            <h2 style="font-size:32px;line-height:1.06;margin-bottom:8px;">Ready to stream, Marcus.</h2>
+            <p class="muted" style="font-size:14.5px;max-width:480px;">Jump straight into live channels, 4K movies, series, and live sports — or set up another screen in under two minutes.</p>
+
+            <div class="cat-pills" role="group" aria-label="Quick stream categories">
+              <button class="cat-pill active" type="button" onclick="launchCategory(this, 'Live TV')">Live TV</button>
+              <button class="cat-pill" type="button" onclick="launchCategory(this, 'Movies')">Movies</button>
+              <button class="cat-pill" type="button" onclick="launchCategory(this, 'Series')">Series</button>
+              <button class="cat-pill" type="button" onclick="launchCategory(this, 'Sports')">Sports</button>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-lg" type="button" onclick="switchClientPanel('watch')">▶ Watch Now</button>
+              <button class="btn btn-ghost btn-lg" type="button" onclick="switchClientPanel('apps')">Setup a Device</button>
+            </div>
+          </div>
+
+          <!-- Animated SVG Circular Subscription Days Remaining Countdown Ring -->
+          <div class="countdown-box">
+            <div class="ring-wrap" aria-label="24 days remaining on subscription">
+              <svg class="ring-svg" viewBox="0 0 120 120">
+                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="ring-progress" id="subRingArc" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+              </svg>
+              <div class="ring-center">
+                <span class="ring-num">24</span>
+                <span class="ring-sub">DAYS LEFT</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <strong style="font-family:var(--disp);font-size:16px;">Expires Jan 14, 2027</strong>
+              <span class="muted" style="font-size:12.5px;">Managed by your reseller <strong style="color:var(--fg);">Apex Streams</strong></span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                <span class="mono" style="font-size:11.5px;color:var(--teal);background:var(--teal-dim);padding:4px 8px;border-radius:6px;border:1px solid var(--teal-bdr);">billing@apexstreams.example</span>
+                <button class="btn btn-ghost btn-xs" type="button" onclick="copyText('billing@apexstreams.example','Reseller billing email copied')">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 QUICK TILES (Jayson's core 4 tiles) -->
         <div class="quick-tiles">
           <button class="q-tile" type="button" onclick="switchClientPanel('watch')">
             <span class="badge badge-teal" style="align-self:flex-start;">Watch Now</span>
             <h3>Start Watching</h3>
-            <p>Mobile QR codes, browser player, and TV setup.</p>
+            <p>Mobile QR codes, masked web player, and TV setup.</p>
           </button>
           <button class="q-tile" type="button" onclick="switchClientPanel('profile')">
             <span class="badge badge-blue" style="align-self:flex-start;">Account</span>
@@ -163,37 +209,81 @@
             <p>Masked password, M3U link, and connected devices.</p>
           </button>
           <button class="q-tile" type="button" onclick="switchClientPanel('subs')">
-            <span class="badge badge-amber" style="align-self:flex-start;">42d left</span>
+            <span class="badge badge-amber" style="align-self:flex-start;">24d left</span>
             <h3>Subscription</h3>
             <p>Managed by your reseller + renewal history.</p>
           </button>
           <button class="q-tile" type="button" onclick="switchClientPanel('apps')">
-            <span class="badge badge-muted" style="align-self:flex-start;">6 Guides</span>
+            <span class="badge badge-muted" style="align-self:flex-start;">6 Devices</span>
             <h3>Apps &amp; Guides</h3>
-            <p>TIVImate, Flex IPTV, Startup Show, FireStick &amp; more.</p>
+            <p>Visual setup cards for TV, FireStick, iOS, Kodi &amp; more.</p>
           </button>
         </div>
 
-        <!-- Jayson's "Can't Find It? Put It on Our Radar" Title Request Widget (0/5) -->
+        <!-- VISUAL DEVICE SETUP CARDS PREVIEW ON DASHBOARD -->
+        <div class="panel" style="margin-bottom:20px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <div>
+              <h2 style="font-size:20px;margin-bottom:4px;">Quick Device Setup</h2>
+              <p class="muted" style="font-size:13.5px;">Pick your screen for step-by-step instructions and masked Cordless setup QRs.</p>
+            </div>
+            <button class="btn btn-outline-teal btn-sm" type="button" onclick="switchClientPanel('apps')">View All 6 Guides</button>
+          </div>
+          <div class="hw-guides-grid">
+            <div class="hw-guide-card">
+              <div class="hw-icon-stage" aria-hidden="true">
+                <svg width="48" height="36" viewBox="0 0 48 36" fill="none"><rect x="2" y="2" width="44" height="27" rx="4" stroke="currentColor" stroke-width="2.2"/><path d="M16 34h16M24 29v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <span class="badge badge-teal" style="margin-bottom:6px;">Living Room</span>
+                <h3 style="font-size:16px;margin-bottom:4px;">Smart TV &amp; Android TV</h3>
+                <p class="muted" style="font-size:12.5px;">TIVImate &amp; Cordless APK · Instant EPG sync.</p>
+              </div>
+              <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('Smart TV / Android TV')">Open Setup Guide</button>
+            </div>
+            <div class="hw-guide-card">
+              <div class="hw-icon-stage" aria-hidden="true">
+                <svg width="48" height="36" viewBox="0 0 48 36" fill="none"><rect x="6" y="11" width="30" height="14" rx="4" stroke="currentColor" stroke-width="2.2"/><path d="M36 15h6v6h-6" stroke="currentColor" stroke-width="2.2"/><circle cx="15" cy="18" r="2.2" fill="currentColor"/></svg>
+              </div>
+              <div>
+                <span class="badge badge-amber" style="margin-bottom:6px;">2-Min Install</span>
+                <h3 style="font-size:16px;margin-bottom:4px;">Amazon FireStick</h3>
+                <p class="muted" style="font-size:12.5px;">Downloader code + Startup Show or TIVImate.</p>
+              </div>
+              <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('Amazon FireStick')">Open Setup Guide</button>
+            </div>
+            <div class="hw-guide-card">
+              <div class="hw-icon-stage" aria-hidden="true">
+                <svg width="48" height="36" viewBox="0 0 48 36" fill="none"><rect x="15" y="2" width="18" height="32" rx="4" stroke="currentColor" stroke-width="2.2"/><path d="M21 6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <span class="badge badge-blue" style="margin-bottom:6px;">QR Setup</span>
+                <h3 style="font-size:16px;margin-bottom:4px;">iPhone &amp; iPad</h3>
+                <p class="muted" style="font-size:12.5px;">Startup Show &amp; Flex IPTV with masked M3U QR.</p>
+              </div>
+              <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('iPhone & iPad')">Open Setup Guide</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLEEKER "CAN'T FIND IT? PUT IT ON OUR RADAR" SHELF -->
         <div class="panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
             <div>
               <h2 style="font-size:20px;margin-bottom:4px;">Can't Find It? Put It on Our Radar</h2>
-              <p class="muted" style="font-size:13.5px;">Request movies or series you'd like added to the Cordless on-demand library.</p>
+              <p class="muted" style="font-size:13.5px;">Request movies or series for the Cordless on-demand library and track their status live.</p>
             </div>
-            <span class="badge badge-teal" id="reqCounter">0 / 5 requests used</span>
+            <span class="badge badge-teal" id="reqCounter">3 / 5 requests used</span>
           </div>
-          <form id="radarForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-            <input id="radarInput" class="input" type="text" placeholder="Enter movie or series title…" style="flex:1;min-width:220px;" required>
+          <form id="radarForm" style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input id="radarInput" class="input" type="text" placeholder="+ Request a movie or show…" style="flex:1;min-width:220px;" required>
             <select id="radarType" class="select" style="width:140px;">
               <option value="Movie">Movie</option>
               <option value="Series">Series</option>
             </select>
             <button class="btn btn-primary" type="submit">Add to Radar</button>
           </form>
-          <div id="radarList" style="display:flex;flex-direction:column;gap:8px;">
-            <div class="muted" style="font-size:13px;">No title requests yet. You can submit up to 5 active requests.</div>
-          </div>
+          <div id="radarList" class="radar-shelf"></div>
         </div>
       </section>
 
@@ -203,14 +293,20 @@
           <div class="panel" style="display:flex;flex-direction:column;gap:14px;">
             <span class="badge badge-teal" style="align-self:flex-start;">Mobile (iOS &amp; Android)</span>
             <h2 style="font-size:20px;">Startup Show &amp; M3U QR</h2>
-            <p class="muted" style="font-size:13.5px;">Scan with your phone camera to install Startup Show or load your personal Cordless playlist.</p>
+            <p class="muted" style="font-size:13.5px;">Reveal your personal QR when ready to scan with your phone camera.</p>
             <div style="display:flex;gap:16px;flex-wrap:wrap;">
               <div>
-                <div class="qr-box" aria-label="Startup Show QR"><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span class="w"></span><span class="w"></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span><span class="w"></span><span></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span></div>
+                <div class="qr-masked-wrap masked" id="qrAppWrap">
+                  <div class="qr-box" aria-label="Startup Show QR"><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span class="w"></span><span class="w"></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span><span class="w"></span><span></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span></div>
+                  <div class="qr-mask-btn"><button class="btn btn-primary btn-xs" type="button" onclick="revealQr('qrAppWrap')">Reveal QR</button></div>
+                </div>
                 <div class="muted" style="font-size:11.5px;margin-top:6px;">Startup Show App</div>
               </div>
               <div>
-                <div class="qr-box" aria-label="Cordless M3U QR"><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span class="w"></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span></div>
+                <div class="qr-masked-wrap masked" id="qrM3uWrap">
+                  <div class="qr-box" aria-label="Cordless M3U QR"><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span class="w"></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span></div>
+                  <div class="qr-mask-btn"><button class="btn btn-primary btn-xs" type="button" onclick="revealQr('qrM3uWrap')">Reveal QR</button></div>
+                </div>
                 <div class="muted" style="font-size:11.5px;margin-top:6px;">Personal M3U QR</div>
               </div>
             </div>
@@ -241,17 +337,17 @@
               <strong>Cordless EPG URL</strong>
               <div class="mono muted" style="font-size:12px;margin-top:4px;word-break:break-all;">https://epg.cordless.show/utc.xml.gz</div>
             </div>
-            <button class="btn btn-outline-teal" type="button" onclick="switchClientPanel('apps')">Browse Apps &amp; 6 Setup Guides</button>
+            <button class="btn btn-outline-teal" type="button" onclick="switchClientPanel('apps')">Browse All 6 Device Guides</button>
           </div>
         </div>
       </section>
 
-      <!-- 3. APPS & SETUP GUIDES -->
+      <!-- 3. APPS & VISUAL DEVICE SETUP CARDS -->
       <section id="cpanel-apps" class="c-panel">
         <div class="panel" style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
           <div>
-            <h2 style="font-size:21px;margin-bottom:4px;">Apps &amp; Guided Setup</h2>
-            <p class="muted" style="font-size:13.5px;">Recommended players for Android TV/Box, FireStick, iOS, and desktop — all configured with Cordless endpoints.</p>
+            <h2 style="font-size:21px;margin-bottom:4px;">Apps &amp; Visual Device Setup</h2>
+            <p class="muted" style="font-size:13.5px;">Tactile step-by-step setup guides for every screen — all configured with clean Cordless endpoints.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <span class="badge badge-teal">Android TV / Box: Ready</span>
@@ -259,52 +355,79 @@
           </div>
         </div>
 
-        <div class="guides-grid">
-          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-            <strong>TIVImate</strong>
-            <p class="muted" style="font-size:13px;">Top pick for Android TV, Nvidia Shield, and FireStick.</p>
-            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('TIVImate')">Open Setup Guide</button>
+        <div class="hw-guides-grid">
+          <div class="hw-guide-card">
+            <div class="hw-icon-stage" aria-hidden="true">
+              <svg width="52" height="38" viewBox="0 0 48 36" fill="none"><rect x="2" y="2" width="44" height="27" rx="4" stroke="currentColor" stroke-width="2.2"/><path d="M16 34h16M24 29v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </div>
+            <span class="badge badge-teal" style="align-self:flex-start;">TIVImate / APK</span>
+            <h3 style="font-size:17px;">Smart TV / Android TV</h3>
+            <p class="muted" style="font-size:13px;">Top pick for Android TV, Nvidia Shield, and Google TV boxes with full 7-day EPG.</p>
+            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('Smart TV / Android TV')">Open Setup Guide</button>
           </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-            <strong>Flex IPTV</strong>
-            <p class="muted" style="font-size:13px;">Fast, clean player for Apple TV, iPhone, and iPad.</p>
-            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('Flex IPTV')">Open Setup Guide</button>
+
+          <div class="hw-guide-card">
+            <div class="hw-icon-stage" aria-hidden="true">
+              <svg width="52" height="38" viewBox="0 0 48 36" fill="none"><rect x="6" y="11" width="30" height="14" rx="4" stroke="currentColor" stroke-width="2.2"/><path d="M36 15h6v6h-6" stroke="currentColor" stroke-width="2.2"/><circle cx="15" cy="18" r="2.2" fill="currentColor"/></svg>
+            </div>
+            <span class="badge badge-amber" style="align-self:flex-start;">Downloader</span>
+            <h3 style="font-size:17px;">Amazon FireStick</h3>
+            <p class="muted" style="font-size:13px;">Install Startup Show or TIVImate on any Fire TV Stick in 2 minutes using Downloader.</p>
+            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('Amazon FireStick')">Open Setup Guide</button>
           </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-            <strong>FireStick (Downloader)</strong>
-            <p class="muted" style="font-size:13px;">Install directly on any Amazon Fire TV Stick in 2 minutes.</p>
-            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('FireStick')">Open Setup Guide</button>
+
+          <div class="hw-guide-card">
+            <div class="hw-icon-stage" aria-hidden="true">
+              <svg width="52" height="38" viewBox="0 0 48 36" fill="none"><rect x="15" y="2" width="18" height="32" rx="4" stroke="currentColor" stroke-width="2.2"/><path d="M21 6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <span class="badge badge-blue" style="align-self:flex-start;">Startup Show / Flex</span>
+            <h3 style="font-size:17px;">iPhone &amp; iPad</h3>
+            <p class="muted" style="font-size:13px;">Scan your masked Startup Show or M3U QR to load channels immediately on iOS &amp; iPadOS.</p>
+            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('iPhone & iPad')">Open Setup Guide</button>
           </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-            <strong>IPTV Smarters</strong>
-            <p class="muted" style="font-size:13px;">Cross-platform guide for Smart TVs, tablets, and mobile.</p>
-            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('IPTV Smarters')">Open Setup Guide</button>
+
+          <div class="hw-guide-card">
+            <div class="hw-icon-stage" aria-hidden="true">
+              <svg width="52" height="38" viewBox="0 0 48 36" fill="none"><rect x="10" y="3" width="28" height="30" rx="4" stroke="currentColor" stroke-width="2.2"/><circle cx="24" cy="29" r="1.6" fill="currentColor"/></svg>
+            </div>
+            <span class="badge badge-teal" style="align-self:flex-start;">IPTV Smarters / Flex</span>
+            <h3 style="font-size:17px;">Android Phone &amp; Tablet</h3>
+            <p class="muted" style="font-size:13px;">Cross-platform setup for Android phones and tablets with hardware decoding.</p>
+            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('Android Phone')">Open Setup Guide</button>
           </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-            <strong>Kodi</strong>
-            <p class="muted" style="font-size:13px;">Configure PVR Simple Client with Cordless M3U &amp; EPG.</p>
-            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('Kodi')">Open Setup Guide</button>
+
+          <div class="hw-guide-card">
+            <div class="hw-icon-stage" aria-hidden="true">
+              <svg width="52" height="38" viewBox="0 0 48 36" fill="none"><rect x="3" y="4" width="42" height="28" rx="4" stroke="currentColor" stroke-width="2.2"/><path d="M3 11h42" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <span class="badge badge-blue" style="align-self:flex-start;">No Install</span>
+            <h3 style="font-size:17px;">Web Browser</h3>
+            <p class="muted" style="font-size:13px;">Stream instantly at watch.cordless.show on Chrome, Safari, Edge, or Firefox.</p>
+            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('Web Browser')">Open Setup Guide</button>
           </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-            <strong>VLC Media Player</strong>
-            <p class="muted" style="font-size:13px;">Instant playback on Windows, macOS, and Linux.</p>
-            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('VLC')">Open Setup Guide</button>
+
+          <div class="hw-guide-card">
+            <div class="hw-icon-stage" aria-hidden="true">
+              <svg width="52" height="38" viewBox="0 0 48 36" fill="none"><path d="M24 3 41 18 24 33 7 18 24 3Z" stroke="currentColor" stroke-width="2.2"/><path d="M18 18h12M24 12v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </div>
+            <span class="badge badge-muted" style="align-self:flex-start;">M3U + EPG</span>
+            <h3 style="font-size:17px;">Kodi &amp; VLC</h3>
+            <p class="muted" style="font-size:13px;">Configure PVR Simple Client or VLC on Windows, macOS, and Linux.</p>
+            <button class="btn btn-outline-teal btn-sm" type="button" onclick="openGuide('Kodi / VLC')">Open Setup Guide</button>
           </div>
         </div>
       </section>
 
-      <!-- 4. SUBSCRIPTIONS & HISTORY ("Managed by your reseller", NO public checkout) -->
+      <!-- 4. SUBSCRIPTIONS & HISTORY -->
       <section id="cpanel-subs" class="c-panel">
         <div class="panel" style="margin-bottom:18px;border-color:var(--teal-bdr);background:linear-gradient(135deg,rgba(25,230,193,0.08),var(--surf));">
-          <span class="badge badge-teal" style="margin-bottom:10px;">Managed by Your Reseller</span>
-          <h2 style="font-size:24px;margin-bottom:8px;">42 days remaining · Expires Feb 1, 2027</h2>
-          <p class="muted" style="font-size:14px;max-width:66ch;margin-bottom:16px;">Your subscription days, renewals, and billing are managed directly by your authorized reseller. Cordless Show does not charge you directly.</p>
-          <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
             <div>
-              <div class="muted" style="font-size:12px;">Your Reseller's Billing &amp; Renewal Support</div>
-              <strong style="font-size:15px;">Apex Streams · <span class="mono" style="color:var(--teal);">billing@apexstreams.example</span></strong>
+              <span class="badge badge-teal" style="margin-bottom:8px;">Managed by your reseller</span>
+              <h2 style="font-size:22px;margin-bottom:4px;">Active · 24 days remaining</h2>
+              <p class="muted" style="font-size:13.5px;">Expires <strong style="color:var(--fg);">Jan 14, 2027</strong>. To renew or add days, contact your reseller <strong style="color:var(--fg);">Apex Streams</strong> at <span class="mono" style="color:var(--teal);">billing@apexstreams.example</span>.</p>
             </div>
-            <a href="mailto:billing@apexstreams.example?subject=Renewal%20request%20for%20marcus_tv" class="btn btn-primary btn-sm">Email Reseller for Renewal</a>
+            <button class="btn btn-outline-teal" type="button" onclick="copyText('billing@apexstreams.example','Reseller billing email copied')">Copy Billing Email</button>
           </div>
         </div>
 
@@ -312,112 +435,233 @@
           <h3 style="font-size:18px;margin-bottom:12px;">Subscription History</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Date</th><th>Event</th><th>Days Added</th><th>Managed By</th><th>Status</th></tr></thead>
+              <thead>
+                <tr><th>Date</th><th>Action</th><th>Days</th><th>Managed By</th><th>Status</th></tr>
+              </thead>
               <tbody>
-                <tr><td class="muted">2026-12-01</td><td>Auto-fill renewal</td><td><strong>+30 days</strong></td><td>Apex Streams</td><td><span class="badge badge-teal">Applied</span></td></tr>
-                <tr><td class="muted">2026-11-01</td><td>Reseller top-up</td><td><strong>+30 days</strong></td><td>Apex Streams</td><td><span class="badge badge-teal">Applied</span></td></tr>
-                <tr><td class="muted">2026-09-12</td><td>Initial activation</td><td><strong>+60 days</strong></td><td>Apex Streams</td><td><span class="badge badge-teal">Applied</span></td></tr>
+                <tr><td>Dec 15, 2026</td><td>Reseller Renewal</td><td class="mono" style="color:var(--teal);">+30 days</td><td>Apex Streams</td><td><span class="badge badge-teal">Applied</span></td></tr>
+                <tr><td>Nov 15, 2026</td><td>Reseller Renewal</td><td class="mono" style="color:var(--teal);">+30 days</td><td>Apex Streams</td><td><span class="badge badge-teal">Applied</span></td></tr>
+                <tr><td>Oct 16, 2026</td><td>Initial Activation</td><td class="mono" style="color:var(--teal);">+30 days</td><td>Apex Streams</td><td><span class="badge badge-teal">Applied</span></td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- 5. MY PROFILE (Masked password, Cordless Player/M3U, 2/week device removal limit) -->
+      <!-- 5. MY PROFILE -->
       <section id="cpanel-profile" class="c-panel">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;" class="support-split">
+        <div class="grid-2" style="gap:16px;">
           <div class="panel" style="display:flex;flex-direction:column;gap:12px;">
-            <h2 style="font-size:20px;">Account Details</h2>
+            <h2 style="font-size:20px;">Account Credentials</h2>
             <div class="cred-row"><span class="muted">Username</span><strong class="mono">marcus_tv</strong></div>
-            <div class="cred-row"><span class="muted">Birthday</span><strong>1991-06-14</strong></div>
-            <div class="cred-row"><span class="muted">Email</span><strong>marcus@example.com</strong></div>
+            <div class="cred-row"><span class="muted">Email</span><span>marcus.vega@example.com</span></div>
+            <div class="cred-row"><span class="muted">Birthday</span><span>1991-06-14</span></div>
             <div class="cred-row">
               <span class="muted">Password</span>
               <strong class="mono" id="profPwVal">••••••••••••</strong>
-              <div style="display:flex;gap:6px;">
+              <div style="display:flex;gap:4px;">
                 <button class="btn btn-ghost btn-xs" type="button" onclick="toggleSecret('profPwVal','CS-8841-MV!9')">Reveal</button>
                 <button class="btn btn-outline-teal btn-xs" type="button" onclick="openModal('pwModal')">Change</button>
               </div>
             </div>
+            <div class="cred-row"><span class="muted">Player Link</span><strong class="mono" style="color:var(--teal);">watch.cordless.show</strong></div>
             <div class="cred-row">
-              <span class="muted">Player Link</span>
-              <strong class="mono" style="color:var(--teal);">https://watch.cordless.show</strong>
-              <button class="btn btn-ghost btn-xs" type="button" onclick="copyText('https://watch.cordless.show','Player link copied')">Copy</button>
-            </div>
-            <div class="cred-row">
-              <span class="muted">M3U Link</span>
+              <span class="muted">Personal M3U</span>
               <strong class="mono" id="profM3uVal">https://m3u.cordless.show/••••••••</strong>
-              <div style="display:flex;gap:6px;">
-                <button class="btn btn-ghost btn-xs" type="button" onclick="toggleSecret('profM3uVal','https://m3u.cordless.show/u/marcus_tv?t=9f4a2c')">Reveal</button>
-                <button class="btn btn-ghost btn-xs" type="button" onclick="copyText('https://m3u.cordless.show/u/marcus_tv?t=9f4a2c','M3U URL copied')">Copy</button>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-ghost btn-xs" type="button" onclick="toggleSecret('profM3uVal','https://m3u.cordless.show/u/marcus_tv/tok_8f2a9c')">Reveal</button>
+                <button class="btn btn-ghost btn-xs" type="button" onclick="copyText('https://m3u.cordless.show/u/marcus_tv/tok_8f2a9c','M3U link copied')">Copy</button>
               </div>
             </div>
-            <label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#080D15;border:1px solid var(--line);border-radius:9px;font-size:13px;cursor:pointer;">
-              <span>Receive Cordless service updates &amp; newsletter</span>
-              <input type="checkbox" checked style="accent-color:var(--teal);" onchange="showToast('Newsletter preference updated')">
+            <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;margin-top:4px;cursor:pointer;">
+              <input type="checkbox" checked onchange="showToast('Newsletter preference saved')">
+              <span>Receive Cordless library &amp; app update emails</span>
             </label>
           </div>
 
           <div class="panel" style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-              <h2 style="font-size:20px;">User Devices</h2>
-              <span class="badge badge-amber" id="devQuotaBadge">0 / 2 removals used this week</span>
+              <h2 style="font-size:20px;">Connected Devices</h2>
+              <span class="badge badge-amber" id="devLimitBadge">2 removals left this week</span>
             </div>
-            <p class="muted" style="font-size:13px;">You can remove up to <strong>2 devices per week</strong> to free slots for new TVs or phones.</p>
-            <div id="deviceList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            <p class="muted" style="font-size:13px;">You can unlink up to 2 devices per week from your account.</p>
+            <div id="deviceList" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="cred-row">
+                <div><strong>Living Room Fire TV 4K</strong><div class="muted" style="font-size:12px;">TIVImate · Active 12m ago</div></div>
+                <button class="btn btn-danger btn-xs" type="button" onclick="removeDevice(this)">Remove</button>
+              </div>
+              <div class="cred-row">
+                <div><strong>Marcus iPhone 16 Pro</strong><div class="muted" style="font-size:12px;">Startup Show · Active yesterday</div></div>
+                <button class="btn btn-danger btn-xs" type="button" onclick="removeDevice(this)">Remove</button>
+              </div>
+              <div class="cred-row">
+                <div><strong>Bedroom Nvidia Shield</strong><div class="muted" style="font-size:12px;">Cordless APK · Active 3d ago</div></div>
+                <button class="btn btn-danger btn-xs" type="button" onclick="removeDevice(this)">Remove</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 6. SUPPORT & FAQ (Support Split + 4-Category Cordless FAQ) -->
+      <!-- 6. SUPPORT & FAQ -->
       <section id="cpanel-support" class="c-panel">
         <div class="support-split">
           <div class="panel" style="border-color:var(--teal-bdr);">
-            <span class="badge badge-teal" style="margin-bottom:10px;">Cordless Technical Support · 24/7</span>
-            <h2 style="font-size:20px;margin-bottom:6px;">Streaming, Apps &amp; Playback Help</h2>
-            <p class="muted" style="font-size:13.5px;margin-bottom:14px;">Buffering, EPG refresh, FireStick or TIVImate setup, or login errors? Use Cordless Support Chat &amp; AI Bot anytime.</p>
-            <button class="btn btn-primary btn-sm" type="button" onclick="openModal('techChatModal')">Open Cordless Tech Chat</button>
+            <span class="badge badge-teal" style="margin-bottom:10px;">Cordless 24/7 Technical Support</span>
+            <h2 style="font-size:20px;margin-bottom:6px;">Streaming, Apps &amp; Setup Help</h2>
+            <p class="muted" style="font-size:13.5px;margin-bottom:14px;">Our live technical support chat and setup bot handle buffering, EPG, FireStick, TIVImate, and playback issues 24/7.</p>
+            <button class="btn btn-primary" type="button" onclick="openModal('techChatModal')">Open Cordless Tech Chat</button>
           </div>
-          <div class="panel" style="border-color:rgba(255,176,32,0.34);">
+          <div class="panel">
             <span class="badge badge-amber" style="margin-bottom:10px;">Reseller Billing Support</span>
-            <h2 style="font-size:20px;margin-bottom:6px;">Renewals, Days &amp; Billing</h2>
-            <p class="muted" style="font-size:13.5px;margin-bottom:14px;">For adding days, renewals, or non-technical questions, contact your assigned reseller directly.</p>
-            <a href="mailto:billing@apexstreams.example" class="btn btn-amber btn-sm">Email billing@apexstreams.example</a>
+            <h2 style="font-size:20px;margin-bottom:6px;">Renewals &amp; Billing Inquiries</h2>
+            <p class="muted" style="font-size:13.5px;margin-bottom:14px;">Your reseller <strong style="color:var(--fg);">Apex Streams</strong> handles subscription days, renewals, and billing directly.</p>
+            <div class="cred-row">
+              <strong class="mono" style="color:var(--teal);">billing@apexstreams.example</strong>
+              <button class="btn btn-outline-teal btn-xs" type="button" onclick="copyText('billing@apexstreams.example','Reseller billing email copied')">Copy Email</button>
+            </div>
           </div>
         </div>
 
         <div class="panel">
-          <h3 style="font-size:18px;margin-bottom:14px;">Cordless Show FAQ (4 Categories)</h3>
-          <div class="pills" style="margin-bottom:14px;" id="faqCats">
-            <button class="pill active" type="button" data-fcat="setup">App Setup</button>
-            <button class="pill" type="button" data-fcat="playback">Playback &amp; EPG</button>
-            <button class="pill" type="button" data-fcat="account">Account &amp; Devices</button>
-            <button class="pill" type="button" data-fcat="billing">Billing &amp; Renewals</button>
+          <h3 style="font-size:19px;margin-bottom:12px;">Cordless Show FAQ</h3>
+          <div id="faqCats" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button class="pill active" type="button" data-fcat="setup">Device Setup</button>
+            <button class="pill" type="button" data-fcat="playback">Playback &amp; Radar</button>
+            <button class="pill" type="button" data-fcat="account">Account &amp; Security</button>
+            <button class="pill" type="button" data-fcat="billing">Billing &amp; Reseller</button>
           </div>
-          <div id="faqContent" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <div id="faqContent" style="display:grid;gap:10px;"></div>
         </div>
       </section>
     </main>
   </div>
 </div>
 
-<!-- Modals: Setup Guide, Interactive Tutorial, Change Password, Cordless Tech Chat -->
-<div id="guideModal" class="overlay"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h2 id="guideTitle" style="font-size:20px;">Setup Guide</h2><button class="btn btn-ghost btn-xs" type="button" onclick="closeModal('guideModal')">Close</button></div><div id="guideBody" style="display:flex;flex-direction:column;gap:10px;font-size:14px;" class="muted"></div></div></div>
+<!-- Setup Guide Modal -->
+<div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 id="guideTitle" style="font-size:20px;">Setup Guide</h3>
+      <button class="btn btn-ghost btn-xs" type="button" onclick="closeModal('guideModal')">✕</button>
+    </div>
+    <div id="guideBody" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;"></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap;">
+      <button class="btn btn-outline-teal btn-sm" type="button" onclick="closeModal('guideModal');openModal('techChatModal')">Need help? Ask Cordless Tech Chat</button>
+      <button class="btn btn-primary btn-sm" type="button" onclick="closeModal('guideModal')">Done</button>
+    </div>
+  </div>
+</div>
 
-<div id="tutorialModal" class="overlay"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h2 style="font-size:20px;">Interactive Setup Tutorial</h2><button class="btn btn-ghost btn-xs" type="button" onclick="closeModal('tutorialModal')">Close</button></div><p class="muted" style="font-size:14px;margin-bottom:14px;">1. Copy your masked Cordless M3U link from My Profile.<br>2. Paste into TIVImate, Flex IPTV, or Startup Show.<br>3. Add the Cordless EPG (<span class="mono" style="color:var(--teal);">https://epg.cordless.show/utc.xml.gz</span>) and refresh channels.</p><button class="btn btn-primary btn-sm" type="button" onclick="closeModal('tutorialModal')">Got It</button></div></div>
+<!-- Interactive Tutorial Modal -->
+<div class="modal-backdrop" id="tutorialModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="font-size:20px;">2-Minute Cordless Setup Tutorial</h3>
+      <button class="btn btn-ghost btn-xs" type="button" onclick="closeModal('tutorialModal')">✕</button>
+    </div>
+    <ol style="padding-left:18px;display:grid;gap:8px;font-size:13.5px;color:var(--mut);">
+      <li>Install your preferred player (TIVImate, Startup Show, Flex IPTV, or open <strong class="mono" style="color:var(--teal);">watch.cordless.show</strong>).</li>
+      <li>Reveal and copy your masked M3U link or scan your Startup Show QR from <strong style="color:var(--fg);">Start Watching</strong>.</li>
+      <li>Paste the Cordless EPG link <span class="mono" style="color:var(--teal);">https://epg.cordless.show/utc.xml.gz</span> and reload channels.</li>
+    </ol>
+    <div style="margin-top:16px;text-align:right;">
+      <button class="btn btn-primary btn-sm" type="button" onclick="closeModal('tutorialModal')">Got it</button>
+    </div>
+  </div>
+</div>
 
-<div id="pwModal" class="overlay"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h2 style="font-size:20px;">Change Password</h2><button class="btn btn-ghost btn-xs" type="button" onclick="closeModal('pwModal')">Close</button></div><form id="pwForm" style="display:flex;flex-direction:column;gap:12px;"><div class="field"><label>Current Password</label><input class="input" type="password" required></div><div class="field"><label>New Password</label><input class="input" type="password" required></div><button class="btn btn-primary" type="submit">Update Password</button></form></div></div>
+<!-- Tech Chat Modal -->
+<div class="modal-backdrop" id="techChatModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div>
+        <span class="badge badge-teal" style="margin-bottom:4px;">Online 24/7</span>
+        <h3 style="font-size:19px;">Cordless Technical Support Chat</h3>
+      </div>
+      <button class="btn btn-ghost btn-xs" type="button" onclick="closeModal('techChatModal')">✕</button>
+    </div>
+    <div class="card" style="margin-bottom:12px;font-size:13px;">
+      <strong>Cordless Setup Bot:</strong> Hi Marcus! I can help with FireStick, TIVImate, EPG sync, or playback issues. (For renewals or billing, email <span class="mono" style="color:var(--teal);">billing@apexstreams.example</span>.)
+    </div>
+    <div style="display:flex;gap:8px;">
+      <input class="input" id="chatMsgInput" type="text" placeholder="Describe your streaming or app question…">
+      <button class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('chatMsgInput').value='';showToast('Message sent to Cordless 24/7 Tech Support')">Send</button>
+    </div>
+  </div>
+</div>
 
-<div id="techChatModal" class="overlay"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h2 style="font-size:20px;">Cordless 24/7 Technical Support</h2><button class="btn btn-ghost btn-xs" type="button" onclick="closeModal('techChatModal')">Close</button></div><div class="card" style="margin-bottom:12px;font-size:13.5px;"><strong>Cordless Bot:</strong> Hi Marcus! Tell me which device you're streaming on (FireStick, Android TV, Apple TV, or Browser) and I'll walk you through a fix. For renewals, email <span class="mono" style="color:var(--amber);">billing@apexstreams.example</span>.</div><div style="display:flex;gap:8px;"><input id="chatMsg" class="input" placeholder="Describe your streaming or app issue…"><button class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('chatMsg').value='';showToast('Message sent to Cordless Tech Support')">Send</button></div></div></div>
+<!-- Change Password Modal -->
+<div class="modal-backdrop" id="pwModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="font-size:19px;">Change Password</h3>
+      <button class="btn btn-ghost btn-xs" type="button" onclick="closeModal('pwModal')">✕</button>
+    </div>
+    <form id="pwForm" style="display:grid;gap:10px;">
+      <input class="input" type="password" placeholder="Current password" required>
+      <input class="input" type="password" placeholder="New password (min 10 chars)" required>
+      <button class="btn btn-primary" type="submit">Update Password</button>
+    </form>
+  </div>
+</div>
 
-<div id="toast" class="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2600);
+const panelTitles = {
+  dash: 'Welcome back, Marcus',
+  watch: 'Start Watching',
+  apps: 'Apps & Visual Device Setup',
+  subs: 'Subscriptions & History',
+  profile: 'My Profile & Devices',
+  support: 'Support & FAQ'
+};
+
+function switchClientPanel(key) {
+  document.querySelectorAll('.c-panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('cpanel-' + key);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('[data-cpanel]').forEach(b => b.classList.toggle('active', b.dataset.cpanel === key));
+  document.getElementById('cPageTitle').textContent = panelTitles[key] || 'Client Portal';
+}
+
+document.querySelectorAll('[data-cpanel]').forEach(btn => {
+  btn.addEventListener('click', () => switchClientPanel(btn.dataset.cpanel));
+});
+
+function launchCategory(btn, label) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  showToast(label + ' selected — click Watch Now to launch');
+}
+
+// Animate SVG circular subscription countdown ring (24 / 30 days = 80%)
+requestAnimationFrame(() => {
+  const arc = document.getElementById('subRingArc');
+  if (arc) {
+    const circ = 314.16;
+    const pct = 24 / 30;
+    arc.style.strokeDashoffset = String((circ * (1 - pct)).toFixed(2));
+  }
+});
+
+// Masked secrets & QR
+function toggleSecret(id, realVal) {
+  const el = document.getElementById(id);
+  const masked = el.dataset.masked !== '0';
+  if (masked) {
+    el.dataset.orig = el.textContent;
+    el.textContent = realVal;
+    el.dataset.masked = '0';
+  } else {
+    el.textContent = el.dataset.orig || '••••••••••••';
+    el.dataset.masked = '1';
+  }
+}
+function revealQr(id) {
+  document.getElementById(id).classList.remove('masked');
+  showToast('QR code revealed — ready to scan');
 }
 function copyText(txt, msg) {
   if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
@@ -425,94 +669,142 @@ function copyText(txt, msg) {
 }
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-function switchClientPanel(name) {
-  document.querySelectorAll('.c-panel').forEach(p => p.classList.toggle('active', p.id === 'cpanel-' + name));
-  document.querySelectorAll('[data-cpanel]').forEach(b => b.classList.toggle('active', b.dataset.cpanel === name));
-  const titles = { dash: 'Welcome back, Marcus', watch: 'Start Watching', apps: 'Apps & Setup Guides', subs: 'Subscriptions & History', profile: 'My Profile', support: 'Support & FAQ' };
-  document.getElementById('cPageTitle').textContent = titles[name] || 'Client Portal';
-}
-document.querySelectorAll('[data-cpanel]').forEach(b => b.addEventListener('click', () => switchClientPanel(b.dataset.cpanel)));
-
-function toggleSecret(id, realVal) {
-  const el = document.getElementById(id);
-  const masked = el.dataset.masked || el.textContent;
-  el.dataset.masked = masked;
-  el.textContent = el.textContent === masked ? realVal : masked;
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-// Radar title requests (0/5)
-const radarItems = [];
+// Visual Setup Guide Modal content
+const guideSteps = {
+  'Smart TV / Android TV': [
+    'Install TIVImate from Google Play Store or download the Cordless APK.',
+    'Choose Add Playlist → M3U Playlist and paste your masked Cordless M3U link from My Profile.',
+    'Add EPG source: https://epg.cordless.show/utc.xml.gz and refresh.'
+  ],
+  'Amazon FireStick': [
+    'Install the Downloader app from the Amazon Appstore and enable Apps from Unknown Sources.',
+    'Enter the Cordless APK or Startup Show Downloader code provided in Start Watching.',
+    'Sign in with your username (marcus_tv) and masked password.'
+  ],
+  'iPhone & iPad': [
+    'Install Startup Show or Flex IPTV from the App Store.',
+    'Open Start Watching in this portal, reveal your Personal M3U QR, and scan it.',
+    'Channels and on-demand titles load automatically.'
+  ],
+  'Android Phone': [
+    'Install Flex IPTV or IPTV Smarters from Google Play.',
+    'Scan your masked M3U QR code or paste your Cordless M3U URL.',
+    'Enable hardware decoding in player settings for smooth 60 FPS sports.'
+  ],
+  'Web Browser': [
+    'Open https://watch.cordless.show in Chrome, Safari, Edge, or Firefox.',
+    'Enter username marcus_tv and your masked password (Reveal/Copy in Start Watching).',
+    'Start streaming immediately with zero downloads.'
+  ],
+  'Kodi / VLC': [
+    'In Kodi, install PVR IPTV Simple Client; in VLC, open Media → Open Network Stream.',
+    'Paste your revealed Cordless M3U link and set EPG URL to https://epg.cordless.show/utc.xml.gz.',
+    'Restart the player to populate the full channel guide.'
+  ]
+};
+function openGuide(name) {
+  document.getElementById('guideTitle').textContent = name + ' — Setup Guide';
+  const steps = guideSteps[name] || guideSteps['Smart TV / Android TV'];
+  document.getElementById('guideBody').innerHTML =
+    '<ol style="padding-left:18px;display:grid;gap:8px;color:var(--mut);">' +
+    steps.map(s => '<li>' + s + '</li>').join('') +
+    '</ol>' +
+    '<div class="cred-row"><span class="muted">Cordless EPG</span><strong class="mono" style="color:var(--teal);font-size:12px;">https://epg.cordless.show/utc.xml.gz</strong><button class="btn btn-ghost btn-xs" type="button" onclick="copyText(\'https://epg.cordless.show/utc.xml.gz\',\'EPG URL copied\')">Copy</button></div>';
+  openModal('guideModal');
+}
+
+// Sleeker "Put It on Our Radar" Shelf (interactive up to 5/5)
+const radarThumbs = ['img/t5.jpg', 'img/t10.jpg', 'img/t13.jpg', 'img/t4.jpg', 'img/t8.jpg'];
+let radarItems = [
+  { title: 'Midnight Horizon', type: 'Movie', status: 'Added', badge: 'badge-teal', thumb: 'img/t5.jpg', date: 'Dec 18' },
+  { title: 'Northline Season 3', type: 'Series', status: 'In Review', badge: 'badge-amber', thumb: 'img/t10.jpg', date: 'Dec 19' },
+  { title: 'Pacific Deep 4K', type: 'Movie', status: 'Queued', badge: 'badge-blue', thumb: 'img/t13.jpg', date: 'Dec 20' }
+];
 function renderRadar() {
   document.getElementById('reqCounter').textContent = radarItems.length + ' / 5 requests used';
   const box = document.getElementById('radarList');
   if (!radarItems.length) {
-    box.innerHTML = '<div class="muted" style="font-size:13px;">No title requests yet. You can submit up to 5 active requests.</div>';
+    box.innerHTML = '<div class="muted" style="font-size:13px;grid-column:1/-1;">No active title requests. Submit up to 5 movies or shows above.</div>';
     return;
   }
-  box.innerHTML = radarItems.map((it, idx) => `
-    <div class="cred-row">
-      <div><strong>${it.title}</strong> <span class="badge badge-blue" style="margin-left:6px;">${it.type}</span></div>
-      <button class="btn btn-ghost btn-xs" type="button" onclick="removeRadar(${idx})">Remove</button>
-    </div>`).join('');
+  box.innerHTML = radarItems.map((item, idx) => `
+    <div class="radar-card">
+      <img class="radar-thumb" src="${item.thumb}" alt="">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div>
+        <div class="muted" style="font-size:12px;margin:2px 0 6px;">${item.type} · ${item.date}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <span class="badge ${item.badge}" style="font-size:11px;padding:2px 8px;">${item.status}</span>
+          <button class="btn btn-ghost btn-xs" type="button" onclick="removeRadar(${idx})">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
 }
-function removeRadar(i) { radarItems.splice(i, 1); renderRadar(); }
+function removeRadar(i) {
+  radarItems.splice(i, 1);
+  renderRadar();
+  showToast('Title removed from Radar');
+}
 document.getElementById('radarForm').addEventListener('submit', e => {
   e.preventDefault();
-  if (radarItems.length >= 5) return showToast('You reached the 5-title Radar limit.');
-  const inp = document.getElementById('radarInput');
-  radarItems.push({ title: inp.value.trim(), type: document.getElementById('radarType').value });
-  inp.value = '';
+  if (radarItems.length >= 5) {
+    showToast('Limit reached: 5 / 5 active Radar requests');
+    return;
+  }
+  const input = document.getElementById('radarInput');
+  const type = document.getElementById('radarType').value;
+  const val = input.value.trim();
+  if (!val) return;
+  radarItems.unshift({
+    title: val,
+    type,
+    status: 'Queued',
+    badge: 'badge-blue',
+    thumb: radarThumbs[radarItems.length % radarThumbs.length],
+    date: 'Just now'
+  });
+  input.value = '';
   renderRadar();
-  showToast('Title added to Cordless Radar!');
+  showToast('Added "' + val + '" to Cordless Radar');
 });
+renderRadar();
 
-// Setup Guide Modal
-function openGuide(app) {
-  document.getElementById('guideTitle').textContent = app + ' — Cordless Setup Guide';
-  document.getElementById('guideBody').innerHTML = `
-    <p><strong>Step 1:</strong> Install <strong>${app}</strong> on your device.</p>
-    <p><strong>Step 2:</strong> Choose "Add M3U Playlist" and paste your personal Cordless M3U URL from <strong>My Profile</strong>.</p>
-    <p><strong>Step 3:</strong> Add the Cordless EPG source: <span class="mono" style="color:var(--teal);">https://epg.cordless.show/utc.xml.gz</span></p>
-    <p><strong>Step 4:</strong> Refresh playlist and enjoy. Need help? Open Cordless 24/7 Tech Chat.</p>`;
-  openModal('guideModal');
+// Connected devices (2 removals/week limit)
+let removalsLeft = 2;
+function removeDevice(btn) {
+  if (removalsLeft <= 0) {
+    showToast('Weekly limit reached (2 removals/week)');
+    return;
+  }
+  removalsLeft--;
+  btn.closest('.cred-row').remove();
+  document.getElementById('devLimitBadge').textContent = removalsLeft + ' removal' + (removalsLeft === 1 ? '' : 's') + ' left this week';
+  showToast('Device unlinked (' + removalsLeft + ' left this week)');
 }
-
-// Devices (2 removals/week)
-let devRemovals = 0;
-const devices = [
-  { id: 1, name: 'Living Room Fire TV Stick 4K', last: 'Active today' },
-  { id: 2, name: 'iPhone 16 Pro · Startup Show', last: 'Yesterday' },
-  { id: 3, name: 'Desktop Chrome · watch.cordless.show', last: '2 days ago' }
-];
-function renderDevices() {
-  document.getElementById('devQuotaBadge').textContent = devRemovals + ' / 2 removals used this week';
-  document.getElementById('deviceList').innerHTML = devices.map(d => `
-    <div class="cred-row">
-      <div><strong>${d.name}</strong><div class="muted" style="font-size:12px;">${d.last}</div></div>
-      <button class="btn btn-danger btn-xs" type="button" onclick="removeDevice(${d.id})">Remove</button>
-    </div>`).join('');
-}
-function removeDevice(id) {
-  if (devRemovals >= 2) return showToast('Weekly limit reached (2 device removals per week).');
-  const idx = devices.findIndex(d => d.id === id);
-  if (idx >= 0) { devices.splice(idx, 1); devRemovals++; renderDevices(); showToast('Device removed.'); }
-}
-renderDevices();
 
 // 4-Category Cordless FAQ
 const faqs = {
   setup: [
-    ['Which app works best on FireStick & Android TV?', 'TIVImate and IPTV Smarters are the fastest living-room players. Open Apps & Setup Guides for step-by-step instructions.'],
+    ['Which app works best on Smart TV or FireStick?', 'TIVImate and Startup Show are our top picks. Open Apps & Setup Guides for visual step-by-step instructions.'],
     ['Where do I find my EPG link?', 'Use https://epg.cordless.show/utc.xml.gz in your player settings.']
   ],
   playback: [
     ['What should I do if a channel buffers?', 'Refresh your playlist, restart your router, or open Cordless 24/7 Technical Support Chat for instant diagnostics.'],
-    ['How do I request a missing movie or show?', 'Use the "Can\'t Find It? Put It on Our Radar" widget on your Dashboard (up to 5 active requests).']
+    ['How do I request a missing movie or show?', 'Use the "Can\'t Find It? Put It on Our Radar" shelf on your Dashboard (up to 5 active requests).']
   ],
   account: [
-    ['Why is my password masked?', 'For your security, Cordless masks passwords and M3U tokens by default. Click Reveal or Copy only when setting up a device.'],
-    ['How many devices can I remove per week?', 'You can remove up to 2 devices per week from My Profile → User Devices.']
+    ['Why is my password masked?', 'For your security, Cordless masks passwords, M3U tokens, and personal QR codes by default. Click Reveal or Copy only when setting up a device.'],
+    ['How many devices can I remove per week?', 'You can remove up to 2 devices per week from My Profile → Connected Devices.']
   ],
   billing: [
     ['How do I add more days or renew?', 'Subscriptions are managed directly by your reseller (Apex Streams). Email billing@apexstreams.example to renew.'],

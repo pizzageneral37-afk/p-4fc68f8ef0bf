@@ -1,4 +1,4 @@
-/* Cordless Show v11 — Dark Cinematic Streaming Design System */
+/* Cordless Show v12 — Flagship Dark Cinematic Streaming Design System */
 :root {
   --void: #070B11;
   --surf: #0D131D;
@@ -253,12 +253,14 @@ h1, h2, h3, h4 {
 .poster-row:nth-child(even) { animation-direction: reverse; animation-duration: 155s; }
 .poster-row:nth-child(3n) { animation-duration: 108s; }
 .poster-row img {
-  width: 290px;
-  height: 186px;
+  width: 300px;
+  height: 192px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 12px;
   flex: none;
-  filter: saturate(1.05) brightness(0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  filter: saturate(1.24) contrast(1.08) brightness(0.95);
 }
 @keyframes wallDrift { to { transform: translateX(-50%); } }
 @keyframes wallIn { from { opacity: 0; transform: translate(-50%, -50%) rotate(-11deg) skewX(-5deg) scale(1.08); } }
@@ -267,8 +269,8 @@ h1, h2, h3, h4 {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(ellipse 76% 64% at 50% 48%, rgba(7,11,17,0.52) 0%, rgba(7,11,17,0.74) 55%, rgba(7,11,17,0.94) 100%),
-    linear-gradient(180deg, rgba(7,11,17,0.92) 0%, rgba(7,11,17,0.22) 22%, rgba(7,11,17,0.25) 75%, rgba(7,11,17,0.98) 100%);
+    radial-gradient(ellipse 58% 54% at 50% 48%, rgba(7,11,17,0.82) 0%, rgba(7,11,17,0.58) 54%, rgba(7,11,17,0.34) 100%),
+    linear-gradient(180deg, rgba(7,11,17,0.92) 0%, rgba(7,11,17,0.16) 24%, rgba(7,11,17,0.18) 74%, rgba(7,11,17,0.98) 100%);
 }
 .hero-glow {
   position: absolute;
@@ -795,4 +797,531 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
   .reseller-points { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: 1fr; }
   .mini-kpis { grid-template-columns: 1fr; }
+}
+
+
+/* ============================================================
+   v12 FLAGSHIP: MULTI-DEVICE SHOWCASE (TV + TABLET + PHONE)
+   ============================================================ */
+.showcase-stage {
+  position: relative;
+  padding: 28px 0 16px;
+}
+.device-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+.device-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+  transition: all 0.2s var(--ease);
+}
+.device-tab:hover { color: var(--fg); border-color: var(--line2); }
+.device-tab.active {
+  background: var(--teal);
+  color: var(--tink);
+  border-color: var(--teal);
+}
+.device-composition {
+  position: relative;
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px 1fr 205px;
+  gap: 20px;
+  align-items: end;
+  padding: 8px 0 18px;
+}
+.device-composition::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 78%;
+  height: 70%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(25,230,193,0.16) 0%, rgba(91,164,255,0.08) 42%, rgba(7,11,17,0) 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 4K Smart TV Hardware Frame */
+.hw-tv {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.hw-tv-bezel {
+  background: linear-gradient(145deg, #222E40 0%, #0C121C 38%, #070B11 100%);
+  padding: 11px 11px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 36px 90px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.hw-tv-screen {
+  background: #080E17;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.hw-tv-stand {
+  width: 140px;
+  height: 16px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #1E293B, #0B111A);
+  border-left: 1px solid rgba(255,255,255,0.1);
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.hw-tv-base {
+  width: 280px;
+  height: 7px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0D1420, #2A384D 50%, #0D1420);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.75);
+}
+
+/* Cordless TV OS UI inside TV Screen */
+.tv-os-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(7,11,17,0.92);
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+}
+.tv-os-nav {
+  display: flex;
+  gap: 14px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.tv-os-nav span.on { color: var(--teal); }
+.tv-os-hero {
+  position: relative;
+  height: 196px;
+  background: linear-gradient(90deg, rgba(7,11,17,0.96) 0%, rgba(7,11,17,0.68) 54%, rgba(7,11,17,0.25) 100%), url("img/t1.jpg") center/cover no-repeat;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: rgba(255,92,117,0.9);
+  padding: 3px 8px;
+  border-radius: 999px;
+  width: fit-content;
+}
+.live-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.tv-epg {
+  padding: 12px 16px 14px;
+  background: #0A1019;
+  display: grid;
+  gap: 7px;
+}
+.tv-epg-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--mut2);
+  font-weight: 600;
+  padding: 0 6px;
+}
+.epg-row {
+  display: grid;
+  grid-template-columns: 126px 1fr 70px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  font-size: 11.5px;
+}
+.epg-row.active {
+  background: rgba(25,230,193,0.09);
+  border-color: var(--teal-bdr);
+}
+.epg-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.09);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.epg-bar i {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+  border-radius: 999px;
+}
+
+/* Tablet Hardware Frame (Left) */
+.hw-tablet {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin-bottom: 14px;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.hw-tablet-bezel {
+  background: linear-gradient(145deg, #273449 0%, #0E1522 50%, #070B11 100%);
+  padding: 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 28px 64px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.hw-tablet-screen {
+  background: #090F18;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.tab-movie-hero {
+  height: 118px;
+  background: linear-gradient(180deg, rgba(7,11,17,0.18) 0%, rgba(9,15,24,0.96) 100%), url("img/t3.jpg") center/cover no-repeat;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.tab-movie-body {
+  padding: 10px 12px 12px;
+}
+.tab-posters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.tab-posters img {
+  width: 100%;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Phone Hardware Frame (Right) */
+.hw-phone {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin-bottom: 6px;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.hw-phone-bezel {
+  background: linear-gradient(155deg, #2D3B52 0%, #0D1420 55%, #06090F 100%);
+  padding: 8px;
+  border-radius: 28px;
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 28px 66px rgba(0,0,0,0.86), inset 0 1px 0 rgba(255,255,255,0.26);
+}
+.hw-phone-screen {
+  background: #080E17;
+  border-radius: 21px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 10px 11px 12px;
+}
+.phone-island {
+  width: 56px;
+  height: 11px;
+  border-radius: 999px;
+  background: #020408;
+  margin: 0 auto 10px;
+}
+.phone-match-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(18,27,40,0.9), rgba(10,16,25,0.96));
+  border: 1px solid rgba(25,230,193,0.22);
+  padding: 11px;
+  margin-bottom: 9px;
+}
+.phone-score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 8px;
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 18px;
+}
+.phone-ch-list {
+  display: grid;
+  gap: 5px;
+}
+.phone-ch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.04);
+  font-size: 10.5px;
+}
+
+/* Focus states for interactive device tabs */
+.device-composition[data-focus="tv"] .hw-tablet,
+.device-composition[data-focus="tv"] .hw-phone { opacity: 0.38; transform: scale(0.95); }
+.device-composition[data-focus="tv"] .hw-tv { transform: scale(1.03); }
+
+.device-composition[data-focus="tablet"] .hw-tv,
+.device-composition[data-focus="tablet"] .hw-phone { opacity: 0.38; transform: scale(0.96); }
+.device-composition[data-focus="tablet"] .hw-tablet { transform: translate(18px, -10px) scale(1.07); z-index: 6; }
+
+.device-composition[data-focus="phone"] .hw-tv,
+.device-composition[data-focus="phone"] .hw-tablet { opacity: 0.38; transform: scale(0.96); }
+.device-composition[data-focus="phone"] .hw-phone { transform: translate(-18px, -10px) scale(1.08); z-index: 6; }
+
+/* ============================================================
+   v12 FLAGSHIP: CLIENT PORTAL STREAMING HOME
+   ============================================================ */
+.stream-hero {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid rgba(25, 230, 193, 0.24);
+  background: var(--surf);
+  margin-bottom: 20px;
+  min-height: 244px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 30px;
+  isolation: isolate;
+}
+.stream-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  opacity: 0.32;
+  transform: scale(1.04);
+}
+.stream-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.25) contrast(1.06);
+}
+.stream-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(95deg, rgba(7,11,17,0.96) 0%, rgba(7,11,17,0.88) 54%, rgba(13,19,29,0.92) 100%),
+    radial-gradient(ellipse 50% 80% at 85% 50%, rgba(25,230,193,0.14), transparent 70%);
+}
+.cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.cat-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: var(--fg);
+  transition: all 0.16s;
+}
+.cat-pill:hover, .cat-pill.active {
+  background: var(--teal-dim);
+  border-color: var(--teal-bdr);
+  color: var(--teal);
+}
+.countdown-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border-radius: var(--r-lg);
+  background: rgba(7,11,17,0.72);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+}
+.ring-wrap {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex: none;
+}
+.ring-svg {
+  width: 132px;
+  height: 132px;
+  transform: rotate(-90deg);
+}
+.ring-track {
+  fill: none;
+  stroke: rgba(255,255,255,0.09);
+  stroke-width: 10;
+}
+.ring-progress {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 10;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(25,230,193,0.45));
+  transition: stroke-dashoffset 1s var(--ease);
+}
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.ring-num {
+  font-family: var(--disp);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--fg);
+}
+.ring-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-top: 4px;
+}
+
+/* Visual Device Setup Hardware Cards */
+.hw-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.hw-guide-card {
+  background: linear-gradient(180deg, var(--card) 0%, #0D1522 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.16s, transform 0.16s;
+}
+.hw-guide-card:hover {
+  border-color: var(--teal-bdr);
+  transform: translateY(-2px);
+}
+.hw-icon-stage {
+  height: 76px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 30%, rgba(25,230,193,0.12), rgba(7,11,17,0.85));
+  border: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
+}
+
+/* Sleek Radar Request Shelf */
+.radar-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.radar-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #0A1019;
+  border: 1px solid var(--line);
+}
+.radar-thumb {
+  width: 54px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Masked QR overlay */
+.qr-masked-wrap {
+  position: relative;
+  display: inline-block;
+}
+.qr-masked-wrap.masked .qr-box {
+  filter: blur(7px);
+  opacity: 0.45;
+}
+.qr-mask-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7,11,17,0.45);
+  border-radius: 10px;
+}
+.qr-masked-wrap:not(.masked) .qr-mask-btn { display: none; }
+
+@media (max-width: 1080px) {
+  .device-composition {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-height: auto;
+    padding: 0 0 12px;
+  }
+  .hw-tablet, .hw-phone {
+    position: static;
+    width: 100%;
+    max-width: 360px;
+  }
+  .stream-hero {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+  }
+  .hw-guides-grid, .radar-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .countdown-box {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hw-guides-grid, .radar-shelf {
+    grid-template-columns: 1fr;
+  }
 }
