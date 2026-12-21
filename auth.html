@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Cordless Show — Portal Access &amp; Registration</title>
+  <link rel="icon" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .auth-shell {
+      min-height: calc(100vh - 46px);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    .auth-aside {
+      background: radial-gradient(circle at 20% 20%, rgba(25, 230, 193, 0.1), transparent 55%), var(--mid);
+      border-right: 1px solid var(--line);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .auth-aside h1 { font-size: 36px; margin: 22px 0 14px; }
+    .auth-points { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
+    .auth-pt {
+      background: var(--raise);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .auth-pt strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .auth-pt span { font-size: 13px; color: var(--mut); }
+
+    .auth-main {
+      padding: 40px 28px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-box { width: 100%; max-width: 540px; }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--mid);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 22px;
+    }
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--mut);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .auth-tab.active { background: var(--raise2); color: var(--fg); border: 1px solid var(--line2); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--mut); }
+    .check-row input { margin-top: 3px; accent-color: var(--teal); }
+    .quick-demo {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quick-demo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pending-box {
+      text-align: center;
+      padding: 32px 24px;
+    }
+    .pending-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(255, 176, 32, 0.14);
+      border: 1px solid rgba(255, 176, 32, 0.35);
+      color: var(--amber);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+    .meta-list {
+      margin: 20px 0 24px;
+      text-align: left;
+      background: var(--ob);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .meta-item { display: flex; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 900px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-aside { display: none; }
+    }
+    @media (max-width: 520px) {
+      .form-grid, .quick-demo-row { grid-template-columns: 1fr; }
+      .auth-main { padding: 24px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <div class="preview-tag"><span class="dot"></span>Cordless Show v10 Preview (Jayson-Aligned)</div>
+      <div class="preview-links">
+        <a href="index.html">1. Marketing (Resellers)</a>
+        <a href="auth.html#reseller" id="pb-reseller">2. Reseller Apply</a>
+        <a href="auth.html#register" id="pb-register">3. Client Register</a>
+        <a href="reseller.html">4. Reseller Portal</a>
+        <a href="client.html">5. Client Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <div>
+        <a href="index.html"><img src="img/cordless-logo.svg" alt="Cordless Show" height="32"></a>
+        <h1>Separate onboarding for resellers and invited viewers.</h1>
+        <p class="muted" style="font-size:15px;">Resellers apply for CRM approval before accessing wholesale inventory. End customers register directly with their reseller's code — no OTP friction.</p>
+        <div class="auth-points">
+          <div class="auth-pt">
+            <strong>Reseller Application → CRM Approval</strong>
+            <span>Applications are logged in CRM and reviewed before portal activation.</span>
+          </div>
+          <div class="auth-pt">
+            <strong>End-Customer Invite Code</strong>
+            <span>Clients tie straight to their reseller's account using a unique referral code or link.</span>
+          </div>
+          <div class="auth-pt">
+            <strong>Clean Support Split</strong>
+            <span>Cordless handles streaming &amp; tech support; resellers handle billing via their email.</span>
+          </div>
+        </div>
+      </div>
+      <div class="muted" style="font-size:12.5px;">Cordless Show · support@cordless.show</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab" data-tab="reseller" onclick="showView('reseller')">Apply as Reseller</button>
+          <button class="auth-tab" data-tab="register" onclick="showView('register')">Client Register</button>
+          <button class="auth-tab" data-tab="login" onclick="showView('login')">Sign In</button>
+        </div>
+
+        <!-- VIEW 1: Reseller Application -->
+        <section id="view-reseller" class="card view">
+          <span class="badge badge-teal" style="margin-bottom:10px;">Reseller / Supplier Application</span>
+          <h2 style="font-size:26px;margin-bottom:6px;">Apply for a Reseller Account</h2>
+          <p class="muted" style="font-size:13.5px;margin-bottom:20px;">Your application is logged in our CRM for approval. No SMS OTP required.</p>
+          <form id="resellerForm" class="form-stack">
+            <div class="form-grid">
+              <div class="field">
+                <label for="r-first">First Name</label>
+                <input class="input" id="r-first" required placeholder="Alex">
+              </div>
+              <div class="field">
+                <label for="r-last">Last Name</label>
+                <input class="input" id="r-last" required placeholder="Rivera">
+              </div>
+            </div>
+            <div class="field">
+              <label for="r-biz">Business / Reseller Name</label>
+              <input class="input" id="r-biz" required placeholder="StreamPro Media">
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="r-email">Account Email</label>
+                <input class="input" id="r-email" type="email" required placeholder="alex@streampro.example">
+              </div>
+              <div class="field">
+                <label for="r-phone">Phone Number</label>
+                <input class="input" id="r-phone" type="tel" required placeholder="+1 555 210 8840">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="r-tg">Telegram or WhatsApp Handle</label>
+                <input class="input" id="r-tg" required placeholder="@streampro_alex">
+              </div>
+              <div class="field">
+                <label for="r-vol">Estimated Active Clients</label>
+                <select class="select" id="r-vol">
+                  <option>10 – 50 clients</option>
+                  <option selected>50 – 250 clients</option>
+                  <option>250 – 1,000 clients</option>
+                  <option>1,000+ clients</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="r-bill">Billing Support Email (shown to your clients)</label>
+              <input class="input" id="r-bill" type="email" required placeholder="billing@streampro.example">
+              <span class="hint">Cordless handles streaming &amp; tech support; billing inquiries route to this email.</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Submit Reseller Application</button>
+          </form>
+        </section>
+
+        <!-- VIEW 1B: CRM Approval Pending -->
+        <section id="view-pending" class="card view pending-box">
+          <div class="pending-icon">⏳</div>
+          <span class="badge badge-amber" style="margin-bottom:10px;">CRM Approval Pending</span>
+          <h2 style="font-size:26px;margin-bottom:8px;">Application Logged</h2>
+          <p class="muted" style="font-size:14px;max-width:420px;margin:0 auto;">
+            Your reseller request has been logged in our CRM. Our partner team will review your details and email your activation link once approved.
+          </p>
+          <div class="meta-list" id="pendingSummary">
+            <div class="meta-item"><span class="muted">Reseller</span><strong id="p-biz">StreamPro Media</strong></div>
+            <div class="meta-item"><span class="muted">Account Email</span><span id="p-email">alex@streampro.example</span></div>
+            <div class="meta-item"><span class="muted">Client Billing Email</span><span id="p-bill">billing@streampro.example</span></div>
+            <div class="meta-item"><span class="muted">Status</span><span class="badge badge-amber">Pending CRM Review</span></div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a href="reseller.html" class="btn btn-primary btn-sm">Preview Approved Reseller Portal</a>
+            <button class="btn btn-secondary btn-sm" onclick="showView('reseller')">Back to Application</button>
+          </div>
+        </section>
+
+        <!-- VIEW 2: End-Customer Registration (/register — Jayson exact fields, no OTP) -->
+        <section id="view-register" class="card view">
+          <span class="badge badge-blue" style="margin-bottom:10px;">Invited Viewer Registration</span>
+          <h2 style="font-size:26px;margin-bottom:6px;">Register with a Reseller Code</h2>
+          <p class="muted" style="font-size:13.5px;margin-bottom:20px;">Enter your basic details and the reseller code from your invite link. No OTP required.</p>
+          <form id="clientRegisterForm" class="form-stack">
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-first">First Name</label>
+                <input class="input" id="c-first" required placeholder="Jordan">
+              </div>
+              <div class="field">
+                <label for="c-last">Last Name</label>
+                <input class="input" id="c-last" required placeholder="Lee">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-user">Username</label>
+                <input class="input" id="c-user" required placeholder="jordan_tv" pattern="[A-Za-z0-9_]+">
+                <span class="hint">Letters, numbers, underscores only.</span>
+              </div>
+              <div class="field">
+                <label for="c-bday">Birthday</label>
+                <input class="input" id="c-bday" type="date" required value="1992-06-15">
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-code">Reseller Code (Required)</label>
+              <input class="input mono" id="c-code" required value="CORD-8821" placeholder="CORD-8821">
+              <span class="hint">Prefilled automatically when opened via a reseller's invite link.</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-email">Email</label>
+                <input class="input" id="c-email" type="email" required placeholder="jordan@example.com">
+              </div>
+              <div class="field">
+                <label for="c-phone">Phone Number</label>
+                <input class="input" id="c-phone" type="tel" required placeholder="+1 555 830 1920">
+              </div>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" required checked>
+              <span>I agree to the Cordless Show Terms of Service and Privacy Policy. My subscription days will be managed by my reseller.</span>
+            </label>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Create Account &amp; Enter Client Portal</button>
+          </form>
+        </section>
+
+        <!-- VIEW 3: Login -->
+        <section id="view-login" class="card view">
+          <h2 style="font-size:26px;margin-bottom:6px;">Sign in to Cordless</h2>
+          <p class="muted" style="font-size:13.5px;margin-bottom:20px;">Resellers and invited clients sign in here to reach their respective portals.</p>
+          <form id="loginForm" class="form-stack">
+            <div class="field">
+              <label for="l-user">Username or Email</label>
+              <input class="input" id="l-user" required placeholder="newclac or alex@streampro.example">
+            </div>
+            <div class="field">
+              <label for="l-pass">Password</label>
+              <input class="input" id="l-pass" type="password" required placeholder="••••••••">
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="button" onclick="showView('forgot')" style="background:none;border:none;color:var(--teal);font-size:13px;">Forgot password?</button>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+          </form>
+          <div class="quick-demo">
+            <span class="muted" style="font-size:12px;">Quick prototype access:</span>
+            <div class="quick-demo-row">
+              <a href="reseller.html" class="btn btn-secondary btn-sm">Enter Reseller Portal</a>
+              <a href="client.html" class="btn btn-secondary btn-sm">Enter Client Portal (newclac)</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: Forgot Password -->
+        <section id="view-forgot" class="card view">
+          <h2 style="font-size:26px;margin-bottom:6px;">Reset your password</h2>
+          <p class="muted" style="font-size:13.5px;margin-bottom:20px;">Enter the email on your account and we'll send a password reset link.</p>
+          <form id="forgotForm" class="form-stack">
+            <div class="field">
+              <label for="f-email">Account Email</label>
+              <input class="input" id="f-email" type="email" required placeholder="you@example.com">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Reset Link</button>
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="showView('login')">Back to Sign In</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function showView(name) {
+      const views = ['reseller', 'pending', 'register', 'login', 'forgot'];
+      const v = views.includes(name) ? name : 'reseller';
+      views.forEach(k => {
+        document.getElementById('view-' + k).classList.toggle('active', k === v);
+      });
+      document.querySelectorAll('.auth-tab').forEach(btn => {
+        const target = btn.dataset.tab;
+        const active = (target === v) || (v === 'pending' && target === 'reseller') || (v === 'forgot' && target === 'login');
+        btn.classList.toggle('active', active);
+      });
+      document.getElementById('pb-reseller').classList.toggle('active', v === 'reseller' || v === 'pending');
+      document.getElementById('pb-register').classList.toggle('active', v === 'register');
+      if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    }
+
+    // Prefill ref code if in query string
+    const params = new URLSearchParams(location.search);
+    if (params.get('ref')) document.getElementById('c-code').value = params.get('ref');
+
+    document.getElementById('resellerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('p-biz').textContent = document.getElementById('r-biz').value.trim();
+      document.getElementById('p-email').textContent = document.getElementById('r-email').value.trim();
+      document.getElementById('p-bill').textContent = document.getElementById('r-bill').value.trim();
+      showView('pending');
+      toast('Reseller application logged in CRM.');
+    });
+
+    document.getElementById('clientRegisterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      toast('Account created under reseller ' + document.getElementById('c-code').value + '. Redirecting...');
+      setTimeout(() => { location.href = 'client.html'; }, 700);
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('l-user').value.toLowerCase();
+      location.href = val.includes('reseller') || val.includes('streampro') ? 'reseller.html' : 'client.html';
+    });
+
+    document.getElementById('forgotForm').addEventListener('submit', e => {
+      e.preventDefault();
+      toast('Password reset link sent to ' + document.getElementById('f-email').value);
+      showView('login');
+    });
+
+    window.addEventListener('hashchange', () => showView(location.hash.replace('#', '')));
+    showView(location.hash.replace('#', '') || 'reseller');
+  </script>
+</body>
+</html>
